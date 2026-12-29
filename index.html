@@ -2543,7 +2543,7 @@ body.dark-mode .auth-toggle-btn{background:#d5f568;color:#17241e}
 .kunci .baca,.minggu .baca,.medali .baca,.beranda-langkah .baca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #dengarTeks{margin-top:8px}
 .dengar-main{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-:where(#berandaDengar) :is(.dengar-putar,.dengar-pilihan button){min-height:56px;padding:8px 20px;border:2px solid var(--text);border-radius:12px;background:none;color:var(--text);font:700 1.125rem/1.3 var(--font-ui);cursor:pointer;transition:scale .15s,background .15s}
+:where(#berandaDengar,#berandaKata) :is(.dengar-putar,.dengar-pilihan button){min-height:56px;padding:8px 20px;border:2px solid var(--text);border-radius:12px;background:none;color:var(--text);font:700 1.125rem/1.3 var(--font-ui);cursor:pointer;transition:scale .15s,background .15s}
 #berandaDengar .dengar-putar:not([hidden]){display:inline-flex;align-items:center;gap:8px}
 #berandaDengar .dengar-putar{border-color:#17342b;background:#17342b;color:#faf7f0}
 body.dark-mode #berandaDengar .dengar-putar{border-color:var(--muted)}
@@ -2555,6 +2555,46 @@ body.dark-mode #berandaDengar .dengar-putar{border-color:var(--muted)}
 .dengar-pilihan .salah{border:2px dashed var(--text)}
 #dengarHasil:not(:empty){margin-top:16px;font-weight:600}
 #dengarLanjut{margin-top:16px}
+#berandaKata .kata-soal:not(:empty){margin:16px 0 0;font:700 clamp(1.75rem,7vw,2.25rem)/1.2 var(--font-display);overflow-wrap:anywhere}
+#berandaKata .dengar-pilihan{margin-top:16px}
+#berandaKata .dengar-pilihan:empty{display:none}
+#berandaKata .dengar-pilihan button{flex:1 1 100%;text-align:left}
+#kataHasil:not(:empty){margin-top:16px;font-weight:600}
+.kata-salah{margin:8px 0 0;padding:0;list-style:none}
+.kata-salah li{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);color:var(--text)}
+:is(#kataBunyi,#kataLanjut,#berandaSuara .lat-kedua){margin-top:16px}
+#berandaKata :is(#kataTeks,.kata-soal):focus{outline:none}
+.page audio{-webkit-text-fill-color:#17241e}
+.peringkat{margin:16px 0 0;padding:0;list-style:none;color:var(--text)}
+.peringkat:empty{display:none}
+.peringkat li{display:grid;grid-template-columns:36px 1fr;gap:0 12px;align-items:center;padding:12px;border-top:1px solid var(--line)}
+.peringkat li>b{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--muted);border-radius:50%;-webkit-text-fill-color:currentColor}
+.peringkat li:first-child:not(.jauh)>b{border-color:#17342b;background:#d5f568;color:#17241e}
+.peringkat .nama{font-weight:700;overflow-wrap:anywhere}
+.peringkat .saya{border:2px solid var(--text);border-radius:12px;background:var(--surface)}
+.peringkat .jauh{margin-top:12px}
+.peringkat-tombol{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.peringkat-tombol:not(:has(>:not([hidden]))){display:none}
+#peringkatBagian{scroll-margin-top:96px}
+#peringkatJudul:focus{outline:none}
+#peringkatTab{margin-bottom:16px}
+#ikutPeringkat .lat-utama{margin-top:16px}
+#ikutPesan:not(:empty){margin-top:16px;font-weight:600}
+.suara-daftar{margin:16px 0 0;padding:0;list-style:none;color:var(--text)}
+.suara-daftar li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line)}
+.suara-daftar :is(strong,span){display:block}
+.suara-daftar audio{flex:1 1 100%;order:3;width:100%;height:48px}
+.suara-rekam{margin-top:16px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.suara-rekam blockquote{margin:16px 0;font:600 1.25rem/1.6 var(--font-ui);color:var(--text)}
+.suara-rekam audio{display:block;width:100%;margin-top:16px}
+.suara-rekam :is(.lat-utama,.lat-kedua,.lat-polos){width:100%;margin-top:8px}
+.suara-banding{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.suara-banding button{flex:1 1 200px}
+.progres .suara-banding .lat-utama{width:auto;margin:0;font-size:1rem}
+#suaraMulai.merekam{border-color:#b3261e;background:#b3261e;color:#fff}
+#suaraPesan:not(:empty),#offlineStatus{margin-top:16px}
+:is(#suaraJudul,#suaraRekamJudul):focus{outline:none}
+#offlineBagian button{margin-top:16px}
 #berandaUlang{width:100%;margin-top:8px;border-color:currentColor;background:none;color:#faf7f0;-webkit-text-fill-color:currentColor}
 #overviewPage [hidden]{display:none}
 .beranda-jalur{grid-column:1/-1}
@@ -2736,11 +2776,17 @@ body.dark-mode .page .isian-salah{color:#ffb4ab!important;-webkit-text-fill-colo
 #bagikanLihat{display:block;width:auto;height:clamp(200px,100dvh - 380px,560px);margin:16px auto;border-radius:12px;box-shadow:0 12px 32px rgba(11,28,23,.28)}
 #bagikanLihat[hidden],#bagikanGambar button[hidden]{display:none}
 .profil-potong input{width:100%;height:44px;accent-color:#17342b}
+.profil-potong .akses-akun{margin-top:16px;overflow-wrap:anywhere}
+.profil-potong #aksesPesan:not(:empty){margin:8px 0 16px;font-weight:600}
+#aksesPenuh .lat-utama{display:flex;width:100%;margin-top:16px}
+#aksesTutup+p{margin-top:16px}
+#aksesJudul{margin-bottom:8px;font:700 1.5rem/1.2 var(--font-display)}
+.profil-potong p a{color:inherit;-webkit-text-fill-color:currentColor;font-weight:700}
 .profil-potong button{width:100%;margin-top:8px;-webkit-text-fill-color:currentColor}
 /* Persetujuan menyimpan data */
-#izinSimpan h3{margin:0 0 8px;font:700 1.5rem/1.25 var(--font-display);color:var(--text)}
-#izinSimpan ul{margin:8px 0 16px;padding-left:20px;font-size:1rem;line-height:1.5}
-#izinSimpan li{margin-bottom:8px}
+:is(#izinSimpan,#ikutPeringkat) h3{margin:0 0 8px;font:700 1.5rem/1.25 var(--font-display);color:var(--text)}
+:is(#izinSimpan,#ikutPeringkat) ul{margin:8px 0 16px;padding-left:20px;font-size:1rem;line-height:1.5}
+:is(#izinSimpan,#ikutPeringkat) li{margin-bottom:8px}
 #izinSimpan .lat-cek{display:flex;margin:16px 0 8px}
 #izinSimpan .lat-cek input{width:24px;height:24px}
 #izinSalah{font-weight:700;color:#b3261e}
@@ -2809,6 +2855,8 @@ body.dark-mode .st-bahaya .lat-kedua{border-color:#ffb4ab;color:#ffb4ab}
 .sertifikat-kaki b{font-weight:700}
 .sertifikat-kaki i{display:block;height:1px;margin:calc(var(--s)*.7) 0;background:var(--logam)}
 .sertifikat-kaki span{display:block}
+.sertifikat-qr{display:block;width:calc(var(--s)*8.2);height:calc(var(--s)*8.2);margin:0 auto calc(var(--s)*.6)}
+.sertifikat-qr[hidden],#certificateCek[hidden]{display:none}
 .sertifikat-ttd{display:block;width:auto;height:calc(var(--s)*6.2);margin:0 auto}
 .sertifikat[data-orientation=portrait] .sertifikat-lembar{padding:13cqw 11cqw 60cqw}
 .sertifikat[data-orientation=portrait] .sertifikat-segel{top:97.8cqw}
@@ -2822,7 +2870,8 @@ body.dark-mode .st-bahaya .lat-kedua{border-color:#ffb4ab;color:#ffb4ab}
 .sertifikat-kepala h3{margin:0;font:700 1.25rem/1.3 var(--font-display);color:var(--text)}
 .sertifikat-atur{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end;margin-top:24px}
 .sertifikat-atur label{margin-top:0}
-.sertifikat-atur button{min-height:56px;margin:0;padding-inline:8px;font-size:1rem}
+.sertifikat-atur p{grid-column:1/-1;margin:0;font-size:1rem;color:var(--text)}
+.sertifikat-atur :is(button,a){min-height:56px;margin:0;padding-inline:8px;font-size:1rem}
 @media (max-width:480px){.certificate-modal{padding:8px}.certificate-modal-panel{max-height:calc(100dvh - 16px);padding:16px}}
 @media print{
  #certificateModal.active,.certificate-modal-panel{position:static;display:block;max-width:none;max-height:none;padding:0;overflow:visible;border-radius:0;background:none}
@@ -3235,6 +3284,31 @@ body.dark-mode .page .btn-primary,body.dark-mode .page :is(mark,.help-chip),body
                         <ol id="mingguHari" class="minggu"></ol>
                         <p id="mingguTeks"></p>
                     </section>
+                    <section id="berandaPeringkat" hidden>
+                        <h3>Leaderboard this week</h3>
+                        <p id="berandaPeringkatTeks"></p>
+                        <ol id="berandaPeringkatDaftar" class="peringkat"></ol>
+                        <div class="peringkat-tombol">
+                            <button type="button" class="lat-kedua" id="berandaPeringkatIkut" onclick="peringkat.ikut()">Join leaderboard</button>
+                            <button type="button" class="lat-kedua" id="berandaPeringkatLihat" onclick="peringkat.lihat()">See top 10</button>
+                        </div>
+                    </section>
+                    <section id="berandaKata" hidden>
+                        <h3>Quick review</h3>
+                        <p id="kataTeks" tabindex="-1"></p>
+                        <p id="kataIngat"></p>
+                        <p id="kataSoal" class="kata-soal" tabindex="-1"></p>
+                        <button type="button" id="kataBunyi" class="lat-kedua" onclick="bunyikanKata(document.getElementById('kataSoal').textContent)" hidden><svg class="ikon" aria-hidden="true"><use href="#i-play"/></svg><b>Listen</b></button>
+                        <div id="kataPilihan" class="dengar-pilihan" role="group" aria-label="Choose your answer"></div>
+                        <p id="kataHasil" role="status"></p>
+                        <ul id="kataSalah" class="kata-salah"></ul>
+                        <button type="button" id="kataLanjut" class="lat-kedua">Start review</button>
+                    </section>
+                    <section id="berandaSuara" hidden>
+                        <h3>Your voice, then and now</h3>
+                        <p id="berandaSuaraTeks"></p>
+                        <button type="button" class="lat-kedua" onclick="suaraDulu.bukaBagian()"><svg class="ikon" aria-hidden="true"><use href="#i-speaking"/></svg><b>Record my voice</b></button>
+                    </section>
                     <section id="berandaDengar">
                         <h3>Listening warm-up</h3>
                         <p id="dengarTeks"></p>
@@ -3467,6 +3541,7 @@ body.dark-mode .page .btn-primary,body.dark-mode .page :is(mark,.help-chip),body
                     <div id="readingRecordingPanel" style="display:none;">
                         <h4>3. Read out loud (optional)</h4>
                         <p class="lat-bantu">Rekam suaramu saat membaca. Aplikasi menghitung kata yang terdengar cocok dengan bacaan.</p>
+                        <p class="lat-bantu suara-unduh" hidden>Pertama kali dipakai, aplikasi mengunduh pengenal suara sekitar 50 MB. Pakai Wi-Fi kalau bisa. Suaramu diproses di HP ini, tidak dikirim.</p>
                         <p id="readingManualHint" style="display:none;">Suaramu belum terbaca? Coba rekam lagi di tempat yang lebih tenang, atau langsung lanjut tanpa rekaman.</p>
                         <div id="readingRecordingControls">
                             <button type="button" id="readingRecordBtn" class="lat-kedua" onclick="toggleReadingRecording()"><svg class="ikon" aria-hidden="true"><use href="#i-speaking"/></svg><b>Start recording</b></button>
@@ -3607,9 +3682,10 @@ body.dark-mode .page .btn-primary,body.dark-mode .page :is(mark,.help-chip),body
                     <h4>3. Say your answer</h4>
                     <p>Tekan tombolnya, ucapkan jawabanmu, lalu tekan lagi. Score-nya langsung masuk ke halaman Progress.</p>
                     <button type="button" class="lat-utama" id="spNilai"><svg class="ikon" aria-hidden="true"><use href="#i-speaking"/></svg><b>Start speaking</b></button>
+                    <p class="lat-bantu suara-unduh" hidden>Pertama kali dipakai, aplikasi mengunduh pengenal suara sekitar 50 MB. Pakai Wi-Fi kalau bisa. Suaramu diproses di HP ini, tidak dikirim.</p>
                     <p id="spNilaiStatus" role="status"></p>
                     <div id="spNilaiHasil" class="lat-hasil" style="display: none;"></div>
-                    <p class="lat-bantu">Maksimal 60 detik. Suaramu diproses oleh pengenal suara browser, jadi butuh internet.</p>
+                    <p class="lat-bantu">Maksimal 60 detik. Penilaian butuh internet.</p>
                     <details id="spSuara" class="lipat">
                         <summary>Hear your own voice (optional)</summary>
                         <p>Rekam lalu putar lagi suaramu. Rekaman ini tidak dinilai.</p>
@@ -3750,6 +3826,40 @@ body.dark-mode .page .btn-primary,body.dark-mode .page :is(mark,.help-chip),body
                         <p style="margin-top:16px">Quiz bergembok terbuka setelah kamu menyelesaikan Day-nya.</p>
                         <ul class="progres-kuis" id="milestoneRecapList"></ul>
                     </section>
+                    <section id="peringkatBagian">
+                        <h3 id="peringkatJudul" tabindex="-1">Leaderboard</h3>
+                        <div id="peringkatTab" class="progres-saring" role="group" aria-label="Leaderboard period" hidden>
+                            <button type="button" class="lat-kedua" id="peringkat-week" onclick="peringkat.pilih('week')">This week</button>
+                            <button type="button" class="lat-kedua" id="peringkat-all" onclick="peringkat.pilih('all')">All time</button>
+                        </div>
+                        <p id="peringkatTeks" role="status"></p>
+                        <ol id="peringkatDaftar" class="peringkat"></ol>
+                        <p id="peringkatCatatan" class="progres-catatan"></p>
+                        <div class="peringkat-tombol">
+                            <button type="button" class="lat-kedua" id="peringkatUlang" hidden>Try again</button>
+                            <button type="button" class="lat-kedua" id="peringkatIkut" onclick="peringkat.ikut()" hidden>Join leaderboard</button>
+                            <button type="button" class="lat-polos" id="peringkatKeluar" hidden>Leave leaderboard</button>
+                        </div>
+                    </section>
+                    <section id="suaraBagian">
+                        <h3 id="suaraJudul" tabindex="-1">Your voice, then and now</h3>
+                        <p>Baca teks yang sama di awal, lalu setelah 30, 60, dan 100 hari. Kamu akan mendengar sendiri perubahannya.</p>
+                        <ul id="suaraDaftar" class="suara-daftar"></ul>
+                        <div id="suaraRekam" class="suara-rekam" hidden>
+                            <h4 id="suaraRekamJudul" tabindex="-1"></h4>
+                            <blockquote lang="en">Hello, my name is <span id="suaraNama"></span>. I am from <span id="suaraAsal"></span>. I am learning English every day. Sometimes it is difficult, but I do not give up. One day, I will speak English with confidence.</blockquote>
+                            <button type="button" class="lat-utama" id="suaraMulai"></button>
+                            <audio id="suaraDengar" controls hidden aria-label="Your new recording"></audio>
+                            <button type="button" class="lat-kedua" id="suaraSimpan" hidden>Keep this recording</button>
+                            <button type="button" class="lat-polos" id="suaraBatal">Cancel</button>
+                        </div>
+                        <p id="suaraPesan" role="status"></p>
+                        <div id="suaraBanding" class="suara-banding" hidden>
+                            <button type="button" class="lat-utama" id="suaraPutar">Play then and now</button>
+                            <button type="button" class="lat-kedua" id="suaraUnduh">Save as one file</button>
+                        </div>
+                        <p class="progres-catatan">Rekaman hanya ada di perangkat ini dan tidak dikirim ke mana pun. Kalau data browser dihapus atau kamu ganti HP, rekamannya ikut hilang.</p>
+                    </section>
                     <section>
                         <button type="button" class="lat-kedua" onclick="downloadStatisticsStoryImage()">Share my progress</button>
                     </section>
@@ -3868,7 +3978,7 @@ body.dark-mode .page .btn-primary,body.dark-mode .page :is(mark,.help-chip),body
                             <p class="isian-salah" id="profileRegionSalah" hidden>Isi asal daerahmu dulu, misalnya Bandung.</p>
                             <label for="profilePhone">WhatsApp number (optional)</label>
                             <input type="tel" id="profilePhone" autocomplete="tel" placeholder="Contoh: 081234567890" />
-                            <p>Kalau kamu sudah setuju menyimpan ke akun, data ini juga bisa dilihat pengelola program. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
+                            <p>Nomor WhatsApp dipakai pengelola untuk membantu atau mengingatkanmu belajar. Kalau kamu sudah setuju menyimpan ke akun, data ini juga bisa dilihat pengelola program. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></p>
                             <button type="submit" class="lat-utama" id="profilSimpan">Save changes</button>
                         </form>
                     </section>
@@ -3957,6 +4067,13 @@ body.dark-mode .page .btn-primary,body.dark-mode .page :is(mark,.help-chip),body
                         <option value="7">7 days</option>
                     </select>
                 </section>
+                <section id="offlineBagian">
+                    <h3>Study offline</h3>
+                    <p>Simpan audio Listening saat ada Wi-Fi, lalu belajar tanpa internet. Reading, Writing, dan Quick review juga tetap bisa dibuka. Penilaian suara dan video butuh internet.</p>
+                    <p id="offlineStatus" role="status"></p>
+                    <button type="button" class="lat-kedua" id="offlineSimpan" hidden>Save audio</button>
+                    <button type="button" class="lat-polos" id="offlineBuang" hidden>Remove saved audio</button>
+                </section>
                 <section class="st-bahaya">
                     <h3>Delete data</h3>
                     <p>Progress di akunmu dan semua data di perangkat ini akan terhapus dan tidak bisa dikembalikan. Kami juga meminta pengelola program menghapus ringkasan datamu.</p>
@@ -3987,8 +4104,11 @@ body.dark-mode .page .btn-primary,body.dark-mode .page :is(mark,.help-chip),body
                     <h3>FAQ</h3>
                     <details open><summary>Bagaimana cara kerjanya?</summary><p>Ini tantangan 100 hari. Setiap hari ada Listening, Reading, Writing, Speaking, dan Reflection. Di Day 10, 20, sampai 100 ada Quiz.</p></details>
                     <details><summary>Bolehkah mengulang atau melompati hari?</summary><p>Hari yang sudah selesai boleh diulang kapan saja. Hari berikutnya baru terbuka setelah hari sebelumnya selesai. Untuk mengulang, tekan <strong>Review a past day</strong> di Home.</p></details>
+                    <details><summary>Kenapa Day 2 terkunci?</summary><p>Day 1 gratis. Day 2 sampai 100 terbuka untuk email yang terdaftar sebagai pembeli. Masuklah dengan email Google yang kamu isi saat membayar. Setelah membayar, tekan <strong>Unlock Day 2</strong> di Home, lalu <strong>I have paid, check again</strong>.</p></details>
+                    <details><summary>Bagaimana cara masuk Leaderboard?</summary><p>Buka Progress, lalu tekan <strong>Join leaderboard</strong>. Peringkat <strong>This week</strong> dihitung dari jumlah hari belajar dalam 7 hari terakhir, jadi yang rutin belajar ada di atas. Yang terlihat hanya nama singkat, jumlah hari, dan streak.</p></details>
                     <details><summary>Bagaimana mendapat Badge?</summary><p>Luluskan Quiz di Day 10, 20, dan seterusnya. Passing score naik bertahap dari 70% sampai 82%.</p></details>
                     <details><summary>Apakah progress saya tersimpan?</summary><p>Ya, di browser perangkat ini. Kalau kamu masuk dan memilih Save to my account di Profile, progress juga ikut saat ganti perangkat.</p></details>
+                    <details><summary>Bisakah belajar tanpa internet?</summary><p>Bisa, setelah aplikasi pernah dibuka dengan internet. Untuk Listening, buka <strong>Settings</strong> lalu simpan audionya saat ada Wi-Fi. Video dan penilaian suara tetap butuh internet.</p></details>
                     <details><summary>Bagaimana kalau ada kendala?</summary><p>Muat ulang halaman. Kalau masih bermasalah, hubungi kami. Jangan hapus data browser kalau progress belum tersimpan ke akunmu. Statusnya ada di Profile.</p></details>
                 </section>
                 <div>
@@ -10689,7 +10809,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
         }
 
         function tampilkanSumberListening() {
-            const { hari, video } = pemutar;
+            const { hari } = pemutar, video = navigator.onLine ? pemutar.video : ''; // tanpa internet, audio yang tersimpan dipakai
             const bungkus = document.getElementById('listeningVideoWrap');
             jedaAudio();
             bungkus.hidden = !video;
@@ -10783,7 +10903,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 document.getElementById('listeningAudioPreviewWrap').style.display = 'block';
                 pesan.textContent = 'Pemutar utama belum bisa dipakai. Putar lewat Google Drive di atas, atau coba lagi.';
             } else {
-                pesan.textContent = navigator.onLine ? 'Audio terputus. Coba lagi sebentar.' : 'Tidak ada internet. Sambungkan dulu, lalu coba lagi.';
+                pesan.textContent = navigator.onLine ? 'Audio terputus. Coba lagi sebentar.' : 'Tidak ada internet, dan audio hari ini belum disimpan. Sambungkan dulu, lalu coba lagi. Lain kali, simpan audionya di Settings.';
             }
             segarkanPemutar();
         }
@@ -11604,7 +11724,9 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                     badges: (p.unlockedBadges || []).length,
                     certificates: Object.keys(nomor).length,
                     certificate30: '', certificate60: '', certificate100: '', ...nomor,
-                    studyTime: preferredStudyTime
+                    studyTime: preferredStudyTime,
+                    // Titik koma di akhir supaya Sheets tidak mengubahnya menjadi tanggal.
+                    recentDates: tanggal.filter((t) => t >= tanggalIso(batas)).map((t) => `${t};`).join(' ')
                 },
                 days: semuaHari.map((n) => {
                     if (tamat.has(n)) return 'Done';
@@ -11705,6 +11827,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             });
             const jawaban = await response.json();
             if (!jawaban.ok) throw new Error(jawaban.error || 'Spreadsheet menolak kiriman');
+            return jawaban;
         }
 
         // Antrean hanya penanda bahwa ada yang perlu dikirim. Yang dikirim selalu ringkasan terbaru,
@@ -11721,7 +11844,9 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             let berhasil = false;
             try {
                 setSpreadsheetSyncQueue([]);
-                await postSpreadsheetPayload({ ...payload, idToken: await akun.getIdToken() });
+                const jawaban = await postSpreadsheetPayload({ ...payload, idToken: await akun.getIdToken() });
+                aksesPenuh.catat(akun.email, jawaban.access);
+                peringkat.segar();
                 berhasil = true;
             } catch (error) {
                 console.warn('Spreadsheet sync pending:', error);
@@ -11762,7 +11887,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
         
         // Close sidebar when pressing Escape key
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
+            if (e.key === 'Escape' && !document.getElementById('bagikanGambar').open) {
                 closeCertificatePreview();
                 const sidebar = document.getElementById('sidebar');
                 if (sidebar && sidebar.classList.contains('active')) {
@@ -11868,7 +11993,9 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
 
         // ============ AUTHENTICATION ============
         function startChallenge() {
-            selectedChallengeDay = hariBerikutnya() || null;
+            const hari = hariBerikutnya();
+            if (hari && currentUser && !currentUser.isGuest && !bolehBukaHari(hari)) return;
+            selectedChallengeDay = hari || null;
             showPage('challenge');
         }
 
@@ -12659,7 +12786,10 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 }
                 if (pageId === 'statistics') updateStatistics();
                 if (pageId === 'profile') updateProfilePage();
-                if (pageId === 'settings') syncSettingsUI();
+                if (pageId === 'settings') {
+                    syncSettingsUI();
+                    window.offline?.tampilkan();
+                }
                 if (pageId === 'help') renderXpAuditLogMini();
                 window.mulaiGerak?.();
             }
@@ -12692,14 +12822,36 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             return 0;
         }
 
-        // Hari terjauh yang boleh dibuka: satu hari setelah hari selesai yang paling akhir.
+        // Akses penuh dicatat per email. Yang menentukan adalah tab Buyers di spreadsheet.
+        const kunciAkses = (email) => `mindshift_akses_${normalizeEmailKey(email)}`;
+        const catatanAkses = (email) => parseJsonSafely(localStorage.getItem(kunciAkses(email)), null) || {};
+
+        function punyaAkses() {
+            return !!currentUser && !currentUser.isGuest && catatanAkses(currentUser.email).aktif === true;
+        }
+
+        // Baru true setelah server menjawab bahwa email ini bukan pembeli.
+        function bukanPembeli() {
+            return !!currentUser && !currentUser.isGuest && catatanAkses(currentUser.email).aktif === false;
+        }
+
+        // Hari terjauh yang boleh dibuka. Tanpa akses penuh hanya Day 1.
         function hariTerbuka() {
+            return punyaAkses() ? hariProgres() : 1;
+        }
+
+        // Satu hari setelah hari selesai yang paling akhir.
+        function hariProgres() {
             return Math.min(TOTAL_DAYS, Math.max(0, ...(userProgress.completedDayNumbers || []).map(Number)) + 1);
         }
 
         function bolehBukaHari(hari) {
-            const batas = hariTerbuka();
-            if (hari <= batas) return true;
+            if (hari <= hariTerbuka()) return true;
+            const batas = hariProgres();
+            if (hari <= batas) {
+                aksesPenuh.buka(hari); // urutannya sudah benar, yang kurang hanya akses penuh
+                return false;
+            }
             showNotification(`Day ${hari} masih terkunci. Selesaikan Day ${batas} dulu.`, 'warning');
             return false;
         }
@@ -12732,6 +12884,9 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             gambarMinggu();
             gambarJalurPenuh(hari, selesai);
             siapkanDengar(hari);
+            siapkanUlang();
+            window.suaraDulu?.beranda();
+            window.peringkat?.beranda();
 
             if (!hari) {
                 el('berandaHari').textContent = `${TOTAL_DAYS} of ${TOTAL_DAYS} days`;
@@ -12758,11 +12913,13 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 butir.innerHTML = `<i aria-hidden="true">${beres ? '✓' : ikon(nama)}</i><span>${JUDUL_LANGKAH[nama]}</span>${beres ? '<b class="baca">, completed</b>' : ''}`;
                 return butir;
             }));
-            el('berandaMulai').textContent = `${jumlah || langkahSelesai ? 'Continue' : 'Start'} Day ${hari}`;
+            const perluAkses = hari > 1 && bukanPembeli();
+            el('berandaMulai').textContent = `${perluAkses ? 'Unlock' : jumlah || langkahSelesai ? 'Continue' : 'Start'} Day ${hari}`;
 
             const kurang = PROFIL_WAJIB.filter(([kunci]) => !String((currentUser || {})[kunci] || '').trim()).map(([, label]) => label.toLowerCase());
             el('berandaInfo').textContent = !punyaAkun
                 ? 'Kamu perlu masuk dengan Google dan mengisi asal daerah dulu.'
+                : perluAkses ? 'Day 1 gratis. Day 2 sampai 100 untuk peserta yang terdaftar.'
                 : kurang.length ? `Sebelum latihan, lengkapi Profile: ${kurang.join(', ')}.` : '';
         }
 
@@ -12868,17 +13025,19 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             });
             tengahkanJalur(n, halus);
 
-            const nanti = n > hariTerbuka();
-            el('pilihanStatus').textContent = `Day ${n} · ${n === kini ? 'Next up' : beres ? 'Completed' : nanti ? 'Locked' : 'Not done yet'}`;
+            const nanti = n > hariProgres();
+            const terkunci = n > hariTerbuka();
+            el('pilihanStatus').textContent = `Day ${n} · ${n === kini ? 'Next up' : beres ? 'Completed' : terkunci ? 'Locked' : 'Not done yet'}`;
             el('pilihanJudul').textContent = tema.title;
             el('pilihanKata').textContent = `Words: ${(tema.keyVocabulary || []).slice(0, 5).join(', ')}`;
             el('pilihanInfo').textContent = [
-                nanti ? `Selesaikan Day ${hariTerbuka()} dulu, lalu lanjut satu per satu.` : '',
+                nanti ? `Selesaikan Day ${hariProgres()} dulu, lalu lanjut satu per satu.` : '',
+                !nanti && n > 1 && bukanPembeli() ? 'Day 1 gratis. Day 2 sampai 100 untuk peserta yang terdaftar.' : '',
                 MILESTONE_DAYS.includes(n) ? 'Ada quiz di hari ini.' : ''
             ].filter(Boolean).join(' ');
             el('pilihanBuka').hidden = nanti;
             el('pilihanBuka').disabled = false;
-            el('pilihanBuka').textContent = beres ? `Review Day ${n}` : `Open Day ${n}`;
+            el('pilihanBuka').textContent = n > 1 && bukanPembeli() ? `Unlock Day ${n}` : beres ? `Review Day ${n}` : `Open Day ${n}`;
         }
 
         function geserJalur(arah) {
@@ -12916,6 +13075,247 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 [hasil[i], hasil[j]] = [hasil[j], hasil[i]];
             }
             return hasil;
+        }
+
+        // ===== QUICK REVIEW: MENGULANG KOSAKATA HARI YANG SUDAH SELESAI =====
+        // Nomor hari|kata=arti, sesuai tema hari itu. Potongan tata bahasa seperti "-er" sengaja tidak dimasukkan.
+        const ARTI_KATA = Object.fromEntries(`1|tall=tinggi (badan),short=pendek,friendly=ramah,kind=baik hati,intelligent=cerdas,energetic=penuh semangat,person=orang,people=orang-orang
+2|mother=ibu,father=ayah,brother=saudara laki-laki,sister=saudara perempuan,grandmother=nenek,grandfather=kakek,cousin=sepupu,aunt=bibi
+3|from=dari,where=di mana,age=umur,hobby=hobi,interest=minat,job=pekerjaan,school=sekolah,hometown=kampung halaman
+4|classroom=ruang kelas,teacher=guru,student=murid,subject=mata pelajaran,exam=ujian,homework=pekerjaan rumah,break=istirahat,library=perpustakaan
+5|country=negara,capital=ibu kota,language=bahasa,continent=benua,nation=bangsa,city=kota,culture=budaya,border=perbatasan
+6|read=membaca,write=menulis,book=buku,newspaper=koran,letter=surat,email=surel,story=cerita,message=pesan
+7|number=angka,count=menghitung,digit=satu angka,zero=nol,one=satu,two=dua,three=tiga,ten=sepuluh
+8|hour=jam,minute=menit,half=setengah,quarter=seperempat,morning=pagi,afternoon=siang sampai sore,night=malam
+9|Monday=Senin,Tuesday=Selasa,Wednesday=Rabu,Thursday=Kamis,Friday=Jumat,Saturday=Sabtu,Sunday=Minggu,weekday=hari kerja
+10|yesterday=kemarin,today=hari ini,tomorrow=besok,past=masa lalu,present=masa kini,future=masa depan,ago=yang lalu,next=berikutnya
+11|January=Januari,February=Februari,March=Maret,April=April,May=Mei,June=Juni,July=Juli,August=Agustus
+12|water=air,coffee=kopi,tea=teh,juice=jus,milk=susu,drink=minum
+13|activity=kegiatan,play=bermain,watch=menonton,exercise=berolahraga,paint=melukis,dance=menari
+14|red=merah,blue=biru,yellow=kuning,green=hijau,black=hitam,white=putih,color=warna,bright=terang
+15|apple=apel,banana=pisang,orange=jeruk,food=makanan,fruit=buah,vegetable=sayuran,eat=makan,taste=rasa
+16|spring=musim semi,summer=musim panas,autumn=musim gugur,winter=musim dingin,rain=hujan,snow=salju,sunny=cerah,cloudy=berawan
+17|bedroom=kamar tidur,kitchen=dapur,bathroom=kamar mandi,living room=ruang tamu,window=jendela,door=pintu,stairs=tangga,wall=dinding
+18|clean=membersihkan,wash=mencuci,sweep=menyapu,dust=mengelap debu,vacuum=menyedot debu,tidy=merapikan,organize=menata,trash=sampah
+19|stove=kompor,oven=oven,refrigerator=kulkas,knife=pisau,pan=wajan,cook=memasak,prepare=menyiapkan,recipe=resep masakan
+20|hello=halo,how are you=apa kabar,nice weather=cuaca yang bagus,thanks=terima kasih,fine=baik-baik saja,good=baik,pleased=senang
+21|What do you do=apa pekerjaanmu,weekend plans=rencana akhir pekan,busy=sibuk,free time=waktu luang,interesting=menarik,tell me=ceritakan kepadaku
+22|opinion=pendapat,favorite=kesukaan,think=berpikir,agree=setuju,absolutely=tentu saja,indeed=memang,certainly=pasti
+23|learn=belajar hal baru,difficult=sulit,grammar=tata bahasa,pronunciation=pengucapan,fluent=lancar berbahasa,study=belajar
+24|appointment=janji temu,schedule=jadwal,time=waktu,confirm=memastikan,available=tersedia,reschedule=mengubah jadwal,cancel=membatalkan
+25|street=jalan,building=gedung,traffic=lalu lintas,crowd=kerumunan,downtown=pusat kota
+26|tree=pohon,forest=hutan,mountain=gunung,river=sungai,animal=hewan,outdoors=di alam terbuka,hiking=mendaki,nature=alam
+27|hotel=hotel,check-in=lapor masuk,room=kamar,reservation=pemesanan tempat,welcome=selamat datang,key=kunci,luggage=koper dan tas,floor=lantai
+28|problem=masalah,complaint=keluhan,broken=rusak,noise=suara bising,repair=memperbaiki,manager=manajer,sorry=maaf,fix=memperbaiki
+29|restaurant=restoran,menu=daftar makanan,waiter=pelayan restoran,order=memesan,table=meja,dish=hidangan,appetizer=makanan pembuka
+30|recommend=menyarankan,special=istimewa,fresh=segar,delicious=lezat,spicy=pedas,entree=hidangan utama
+31|allergic=alergi,vegetarian=tidak makan daging,without=tanpa,ingredient=bahan makanan,prefer=lebih suka
+32|bill=tagihan,payment=pembayaran,credit card=kartu kredit,cash=uang tunai,tip=uang tip,thank you=terima kasih,enjoy=menikmati
+33|train=kereta,station=stasiun,ticket=tiket,platform=peron,departure=keberangkatan,arrival=kedatangan,track=rel
+34|seat=tempat duduk,aisle=lorong di antara kursi,conductor=kondektur,journey=perjalanan,comfortable=nyaman,delay=keterlambatan
+35|airport=bandara,baggage=bagasi,security=keamanan,boarding=naik ke pesawat,gate=pintu masuk pesawat,flight=penerbangan,passport=paspor
+36|bus=bus,subway=kereta bawah tanah,metro=kereta bawah tanah,stop=halte,fare=ongkos,transfer=pindah kendaraan,route=rute
+37|car=mobil,road=jalan raya,drive=menyetir,speed limit=batas kecepatan,lane=lajur,traffic sign=rambu lalu lintas,intersection=persimpangan,highway=jalan bebas hambatan
+38|taxi=taksi,cab=taksi,destination=tujuan perjalanan,address=alamat,meter=argo taksi,driver=sopir,direction=arah
+39|breakdown=mogok,mechanic=montir,engine=mesin,flat tire=ban kempis,help=menolong,tow truck=mobil derek
+40|left=kiri,right=kanan,straight=lurus,turn=belok,corner=sudut jalan,next to=di sebelah
+41|located=terletak,near=dekat,close to=dekat dengan,far from=jauh dari,between=di antara,opposite=di seberang,landmark=bangunan penanda
+42|tour=tur,attraction=tempat wisata,museum=museum,monument=monumen,historic=bersejarah,visit=mengunjungi,guide=pemandu,entrance=pintu masuk
+43|zoo=kebun binatang,lion=singa,elephant=gajah,monkey=monyet,bird=burung,habitat=tempat hidup hewan,endangered=terancam punah
+44|evening=malam (sebelum tidur),go out=pergi keluar,dinner=makan malam,movie=film,friends=teman-teman,late=terlambat,fun=menyenangkan
+45|cinema=bioskop,film=film,popcorn=berondong jagung,screen=layar,actor=aktor,trailer=cuplikan film
+46|disco=tempat dansa,music=musik,party=pesta,loud=berisik,dance floor=lantai dansa
+47|trip=perjalanan,pack=mengemas barang,plan=rencana,itinerary=rencana perjalanan,document=dokumen,budget=anggaran
+48|beach=pantai,vacation=liburan,relax=bersantai,swimming=berenang,explore=menjelajah,sightseeing=melihat-lihat tempat wisata,souvenir=oleh-oleh
+49|sport=olahraga,team=tim,win=menang,lose=kalah,athlete=atlet,coach=pelatih
+50|swimming pool=kolam renang,swim=berenang,dive=menyelam,float=mengapung,deep=dalam,shallow=dangkal,lifeguard=penjaga kolam
+51|errand=urusan kecil,shopping=belanja,post office=kantor pos,bank=bank,pharmacy=apotek,task=tugas,buy=membeli,grocery=bahan belanjaan dapur
+52|department store=toko serba ada,section=bagian,escalator=eskalator,checkout=kasir,staff=karyawan
+53|shop=toko,boutique=butik,owner=pemilik,specialty=barang andalan,unique=unik,handmade=buatan tangan,browse=melihat-lihat barang,stock=persediaan
+54|price=harga,discount=potongan harga,sale=obral,spend=membelanjakan,compare=membandingkan
+55|work=bekerja,office=kantor,boss=atasan,colleague=rekan kerja,project=proyek,deadline=batas waktu,salary=gaji
+56|happy=bahagia,sad=sedih,angry=marah,scared=takut,excited=bersemangat,tired=lelah,feeling=perasaan,emotion=emosi
+57|doctor=dokter,hospital=rumah sakit,sick=sakit,medicine=obat,prescription=resep dokter,symptom=gejala,checkup=pemeriksaan kesehatan,heal=sembuh
+58|head=kepala,arm=lengan,leg=kaki (paha sampai betis),hand=tangan,foot=telapak kaki,back=punggung,chest=dada,stomach=perut
+59|mail=kiriman pos,package=paket,stamp=prangko,postage=biaya pos,envelope=amplop
+60|money=uang,account=rekening,deposit=menyetor uang,withdraw=menarik uang,loan=pinjaman,balance=saldo
+61|first=pertama,second=kedua,third=ketiga,fourth=keempat,fifth=kelima,position=posisi,rank=peringkat
+62|what=apa,who=siapa,when=kapan,why=mengapa,how=bagaimana,question=pertanyaan,ask=bertanya
+63|which=yang mana,whose=milik siapa,how many=berapa banyak (bisa dihitung),how much=berapa harganya,how often=seberapa sering
+64|not=tidak,no one=tidak seorang pun,nothing=tidak ada apa-apa,never=tidak pernah
+65|except=kecuali,rarely=jarang,barely=hampir tidak
+66|my=milikku (my book),your=milikmu (your book),his=miliknya (laki-laki),her=miliknya (perempuan),our=milik kita (our book),their=milik mereka (their book)
+68|big=besar,small=kecil,large=besar,tiny=sangat kecil,huge=sangat besar
+69|need=membutuhkan,want=ingin,must=wajib,should=sebaiknya,necessity=kebutuhan
+70|like=suka,love=cinta,adore=sangat suka,appreciate=menghargai
+71|desire=keinginan kuat,wish=berharap,hope=berharap,dream of=memimpikan,aspire=bercita-cita
+72|have to=harus,obligation=kewajiban,required=diwajibkan,necessary=perlu
+73|allowed=diperbolehkan,can=bisa,permitted=diizinkan,permission=izin,yes=ya
+74|please=tolong,request=permintaan,favor=bantuan,polite=sopan
+75|because=karena,reason=alasan,due to=disebabkan oleh,caused by=disebabkan oleh
+76|as a result=akibatnya
+77|consequently=akibatnya,led to=mengarah ke
+78|describe=menggambarkan,quality=kualitas,characteristic=ciri khas
+79|more=lebih banyak,than=daripada
+80|most=paling banyak,best=terbaik
+83|ever=pernah,just=baru saja,already=sudah,yet=belum
+84|while=sementara,during=selama
+89|command=perintah,instruction=petunjuk,tell=memberi tahu
+91|although=walaupun,dependent=bergantung
+93|if=jika,then=maka,unless=kecuali jika,in case=untuk berjaga-jaga
+94|and=dan,but=tetapi,or=atau,so=jadi
+96|either or=salah satu dari dua,neither nor=bukan ini maupun itu,both and=dua-duanya,as well as=serta
+97|however=namun,moreover=selain itu,furthermore=selain itu,meanwhile=sementara itu,nevertheless=meskipun begitu
+98|despite=meskipun,in spite of=meskipun,whereas=sedangkan
+99|belonging=kepunyaan
+100|quickly=dengan cepat,usually=biasanya,here=di sini,modify=mengubah`.split('\n').map((baris) => {
+            const [hari, isi] = baris.split('|');
+            return [Number(hari), isi.split(',').map((k) => k.split('='))];
+        }));
+        // Kata yang benar muncul lagi setelah 1, 3, 7, 14, lalu 30 hari. Kata yang salah kembali ke awal.
+        const JEDA_ULANG = [1, 3, 7, 14, 30];
+        const SOAL_ULANG = 10;
+        let ulangKata = null;
+
+        const hariKe = () => { const t = new Date(); return Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5); };
+        // Disimpan terpisah di perangkat ini, jadi format data progress tidak berubah.
+        const kunciUlang = () => `mindshift_kata_${normalizeEmailKey(currentUser?.email) || 'tamu'}`;
+        const catatanUlang = () => parseJsonSafely(localStorage.getItem(kunciUlang()), null) || {};
+
+        function kataUlang() {
+            const kini = hariKe(), catatan = catatanUlang(), ada = new Map();
+            [...new Set((userProgress.completedDayNumbers || []).map(Number))].sort((a, b) => a - b).forEach((hari) => {
+                (ARTI_KATA[hari] || []).forEach(([kata, arti]) => {
+                    const kunci = kata.toLowerCase();
+                    if (!ada.has(kunci)) ada.set(kunci, { kunci, kata, arti, hari, tingkat: catatan[kunci]?.[0] || 0, siap: catatan[kunci]?.[1] || 0 });
+                });
+            });
+            const semua = [...ada.values()];
+            return {
+                semua,
+                // Yang sudah waktunya diulang lebih dulu, baru kata yang belum pernah diulang.
+                siap: [...semua.filter((k) => k.siap && k.siap <= kini).sort((a, b) => a.siap - b.siap), ...semua.filter((k) => !k.siap)],
+                ingat: semua.filter((k) => k.tingkat >= 3).length
+            };
+        }
+
+        function siapkanUlang() {
+            const el = (id) => document.getElementById(id);
+            const pemilik = kunciUlang();
+            if (ulangKata?.pemilik === pemilik && ulangKata.soal.length) return; // sedang dikerjakan
+            const { semua, siap, ingat } = kataUlang();
+            el('berandaKata').hidden = semua.length < 4;
+            if (semua.length < 4) return;
+            const jumlah = Math.min(SOAL_ULANG, siap.length);
+            ulangKata = { pemilik, soal: [] };
+            el('kataTeks').textContent = jumlah
+                ? `${jumlahEn(jumlah, 'word')} from past days, about ${jumlah > 5 ? '2 minutes' : '1 minute'}. Pilih arti yang tepat supaya tidak cepat lupa.`
+                : 'Semua kata sudah diulang untuk hari ini. Kata berikutnya muncul besok atau beberapa hari lagi.';
+            el('kataIngat').textContent = ingat ? `${ingat} of ${semua.length} words remembered well` : '';
+            el('kataSoal').textContent = '';
+            el('kataBunyi').hidden = true;
+            el('kataPilihan').replaceChildren();
+            el('kataHasil').textContent = '';
+            el('kataSalah').replaceChildren();
+            el('kataLanjut').hidden = false;
+            el('kataLanjut').textContent = jumlah ? 'Start review' : 'Practice anyway';
+            el('kataLanjut').onclick = mulaiUlang;
+        }
+
+        function mulaiUlang() {
+            const { semua, siap } = kataUlang();
+            const pilihan = siap.length ? siap.slice(0, SOAL_ULANG) : acak(semua).slice(0, SOAL_ULANG);
+            ulangKata = { pemilik: kunciUlang(), semua, soal: acak(pilihan), ke: 0, jumlah: pilihan.length, benar: 0, salah: [], bebas: !siap.length };
+            tampilkanUlang();
+        }
+
+        function tampilkanUlang() {
+            const el = (id) => document.getElementById(id), sesi = ulangKata, soal = sesi.soal[sesi.ke];
+            const balik = sesi.ke % 2 === 1; // bergantian: Inggris ke arti, lalu arti ke Inggris
+            const ulangan = sesi.ke >= sesi.jumlah;
+            el('kataTeks').textContent = `${ulangan ? 'One more try' : `Word ${sesi.ke + 1} of ${sesi.jumlah}`}. ${balik ? 'Which English word is it?' : 'What does it mean?'}`;
+            el('kataSoal').textContent = balik ? soal.arti : soal.kata;
+            el('kataSoal').lang = balik ? 'id' : 'en';
+            el('kataBunyi').hidden = balik || !window.speechSynthesis;
+            el('kataHasil').textContent = el('kataIngat').textContent = '';
+            el('kataLanjut').hidden = true;
+            const sisi = (k) => balik ? k.kata : k.arti;
+            const lain = [], pakai = new Set([soal.arti]);
+            // Pengecoh tidak boleh punya arti yang sama, supaya hanya ada satu jawaban benar.
+            [...acak(sesi.semua.filter((k) => k.hari === soal.hari)), ...acak(sesi.semua)].forEach((k) => {
+                if (lain.length < 2 && !pakai.has(k.arti)) { pakai.add(k.arti); lain.push(k); }
+            });
+            el('kataPilihan').replaceChildren(...acak([soal, ...lain]).map((k) => {
+                const tombol = document.createElement('button');
+                tombol.type = 'button';
+                tombol.textContent = sisi(k);
+                tombol.lang = balik ? 'en' : 'id';
+                tombol.onclick = () => jawabUlang(tombol, k === soal, sisi(soal));
+                return tombol;
+            }));
+        }
+
+        function bunyikanKata(kata) {
+            if (!window.speechSynthesis) return;
+            const ucapan = new SpeechSynthesisUtterance(kata);
+            ucapan.lang = 'en-US';
+            ucapan.rate = 0.85;
+            speechSynthesis.cancel();
+            speechSynthesis.speak(ucapan);
+        }
+
+        function jawabUlang(dipilih, benar, jawaban) {
+            const el = (id) => document.getElementById(id), sesi = ulangKata, soal = sesi.soal[sesi.ke];
+            const pertama = sesi.ke < sesi.jumlah;
+            playUISound(benar ? 'success' : 'tap');
+            el('kataPilihan').querySelectorAll('button').forEach((tombol) => {
+                tombol.disabled = true;
+                if (tombol.textContent === jawaban) {
+                    tombol.classList.add('benar');
+                    tombol.textContent = `✓ ${jawaban}`;
+                } else if (tombol === dipilih) {
+                    tombol.classList.add('salah');
+                    tombol.textContent = `✗ ${tombol.textContent}`;
+                }
+            });
+            // Hanya jawaban pertama yang menentukan jadwal. Percobaan kedua untuk belajar saja.
+            if (pertama) {
+                if (benar) sesi.benar++;
+                else { sesi.salah.push(soal); sesi.soal.push(soal); }
+                if (!sesi.bebas || !benar) {
+                    const catatan = catatanUlang(), tingkat = benar ? Math.min(JEDA_ULANG.length, soal.tingkat + 1) : 0;
+                    catatan[soal.kunci] = [tingkat, hariKe() + JEDA_ULANG[Math.max(0, tingkat - 1)]];
+                    localStorage.setItem(kunciUlang(), JSON.stringify(catatan));
+                }
+            }
+            el('kataHasil').textContent = `${benar ? 'Correct!' : 'Not quite.'} ${soal.kata} = ${soal.arti}`;
+            bunyikanKata(soal.kata);
+            el('kataLanjut').textContent = sesi.ke + 1 < sesi.soal.length ? 'Next word' : 'See my result';
+            el('kataLanjut').hidden = false;
+            el('kataLanjut').onclick = lanjutUlang;
+            el('kataLanjut').focus({ preventScroll: true });
+        }
+
+        function lanjutUlang() {
+            const el = (id) => document.getElementById(id), sesi = ulangKata;
+            if (++sesi.ke < sesi.soal.length) {
+                tampilkanUlang();
+                el('kataSoal').focus({ preventScroll: true });
+                return;
+            }
+            window.speechSynthesis?.cancel();
+            ulangKata = null;
+            siapkanUlang();
+            el('kataTeks').textContent = `You got ${sesi.benar} of ${sesi.jumlah}. ${sesi.salah.length ? 'Kata di bawah ini muncul lagi besok:' : 'Semuanya benar!'}`;
+            el('kataSalah').replaceChildren(...sesi.salah.map((k) => {
+                const butir = document.createElement('li');
+                butir.innerHTML = '<b lang="en"></b> <span></span>';
+                butir.firstChild.textContent = k.kata;
+                butir.lastChild.textContent = k.arti;
+                return butir;
+            }));
+            el('kataLanjut').textContent = kataUlang().siap.length ? 'Review more words' : 'Practice again';
+            el('kataTeks').focus({ preventScroll: true });
         }
 
         function siapkanDengar(hari, ulang = false) {
@@ -13798,6 +14198,12 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 },
                 teks(isi) { el('readingTranscript').textContent = isi; },
                 hening() { el('readingRecordingStatus').textContent = 'Suaramu belum terdengar. Dekatkan HP ke mulut.'; },
+                proses(pesan) {
+                    clearInterval(readingTimerInterval);
+                    el('readingRecordBtn').disabled = true;
+                    el('readingRecordingTimer').textContent = '';
+                    el('readingRecordingStatus').textContent = pesan;
+                },
                 selesai({ teks, yakin, detik }) {
                     akhiriRekamanBaca('Record again');
                     if (hari !== (selectedChallengeDay || 1)) return;
@@ -14670,6 +15076,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             selector.value = String(selectedDay);
             document.getElementById('hariKunci').textContent = [
                 beres.size ? 'Hari yang sudah selesai boleh diulang.' : '',
+                bukanPembeli() ? 'Day 1 gratis. Day 2 sampai 100 untuk peserta yang terdaftar.' :
                 terbuka < TOTAL_DAYS ? `Selesaikan Day ${terbuka} untuk membuka Day ${terbuka + 1}.` : ''
             ].filter(Boolean).join(' ');
 
@@ -16260,7 +16667,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                     <div class="celebration-actions">
                         <button type="button" class="lat-utama" id="celebrationFinishBtn">Done for today</button>
                         ${adaKuis ? `<button type="button" class="lat-kedua" id="celebrationQuizBtn">Take the Day ${day} quiz</button>` : ''}
-                        ${lanjut ? `<button type="button" class="lat-kedua" id="celebrationNextBtn">Continue to Day ${lanjut}</button>` : ''}
+                        ${lanjut ? `<button type="button" class="lat-kedua" id="celebrationNextBtn">${bukanPembeli() ? 'Unlock' : 'Continue to'} Day ${lanjut}</button>` : ''}
                         <button type="button" class="lat-polos" id="celebrationDownloadImageBtn">Share this day</button>
                     </div>
                 </div>`;
@@ -16309,6 +16716,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             });
             el('celebrationNextBtn')?.addEventListener('click', () => {
                 tutup();
+                if (!bolehBukaHari(lanjut)) return;
                 resetRewriteFeedbackPanel();
                 resetTranslationFeedbackPanel();
                 resetBonusFeedbackPanel();
@@ -16343,6 +16751,15 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                     c.fillStyle = warna;
                     c.fillText(teks, x, y, lebar);
                     return c.measureText(teks).width;
+                },
+                // Nama panjang dibagi dua baris yang seimbang supaya tetap mudah dibaca. y = garis bawah kalau satu baris.
+                nama(teks, x, y, ukuran, warna, lebar) {
+                    const kata = teks.split(/\s+/), kecil = Math.round(ukuran * .67);
+                    c.font = huruf.angka.replace('{}', Math.round(ukuran * .75));
+                    if (kata.length < 2 || c.measureText(teks).width <= lebar) return alat.tulis(teks, x, y, ukuran, 'angka', warna, { lebar });
+                    kata.slice(1).map((_, i) => [kata.slice(0, i + 1).join(' '), kata.slice(i + 1).join(' ')])
+                        .sort((a, b) => Math.abs(a[0].length - a[1].length) - Math.abs(b[0].length - b[1].length))[0]
+                        .forEach((baris, i) => alat.tulis(baris, x, y - kecil * .97 + i * kecil * 1.06, kecil, 'angka', warna, { lebar }));
                 },
                 logam(x1, y1, x2, y2, warna = EMAS) {
                     const g = c.createLinearGradient(x1, y1, x2, y2);
@@ -17749,9 +18166,15 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             pendengarKuis = mulaiDengar({
                 teks: tulis,
                 hening() { showNotification('Suaramu belum terdengar. Dekatkan HP ke mulut.', 'info'); },
+                proses(pesan) {
+                    tutup();
+                    const info = document.getElementById(`milestoneInlineHint-${questionId}`);
+                    if (info) info.textContent = pesan;
+                },
                 selesai({ teks }) { tulis(teks); tutup(); },
                 gagal(pesan, kode) {
                     tutup();
+                    if (activeMilestoneQuizData === terkirim) renderMilestoneInlineHint(questionId);
                     showNotification(kode === 'sunyi' ? 'Suaramu belum terdengar. Coba lagi, atau ketik jawabanmu.' : `${pesan} Kamu juga bisa mengetik jawabanmu.`, 'warning');
                 }
             });
@@ -17779,7 +18202,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 const inputId = getMilestoneInputId(item.id);
                 isi = `
                     <p>${escapeHtml(item.openPrompt)}</p>
-                    ${bicara ? `<button type="button" class="lat-kedua kuis-rekam" id="milestoneSpeakBtn-${item.id}" onclick="toggleMilestoneSpeakingCapture(${item.id})">${ikon('speaking')}<b>Record my answer</b></button>` : ''}
+                    ${bicara ? `<button type="button" class="lat-kedua kuis-rekam" id="milestoneSpeakBtn-${item.id}" onclick="toggleMilestoneSpeakingCapture(${item.id})">${ikon('speaking')}<b>Record my answer</b></button>${perluUnduhSuara() ? `<p class="lat-bantu suara-unduh">Pertama kali dipakai, aplikasi mengunduh pengenal suara sekitar 50 MB. Pakai Wi-Fi kalau bisa. Suaramu diproses di HP ini, tidak dikirim.</p>` : ''}` : ''}
                     <textarea id="${inputId}" class="milestone-open-answer" lang="en" aria-labelledby="kuisSoal" aria-describedby="milestoneInlineHint-${item.id}"
                         oninput="setMilestoneTextAnswer(${item.id}, this.value)"
                         placeholder="${bicara ? 'Ucapanmu muncul di sini' : 'Tulis jawabanmu di sini'}">${escapeHtml(milestoneQuizTextAnswers['q' + item.id])}</textarea>
@@ -18091,6 +18514,8 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
 
         function updateStatistics() {
             const el = (id) => document.getElementById(id);
+            window.suaraDulu?.tampilkan();
+            window.peringkat?.tampilkan();
             dayCompletionDates = JSON.parse(localStorage.getItem('dayCompletionDates') || '[]');
 
             const selesai = new Set((userProgress.completedDayNumbers || []).map(Number));
@@ -18113,7 +18538,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             el('longestStreak').textContent = jumlahEn(streak.terlama, 'day');
             el('quizzesCompleted').textContent = `${lulus} of ${MILESTONE_DAYS.length}`;
             el('progresMulai').hidden = !hari;
-            el('progresMulai').textContent = `${adaData ? 'Continue' : 'Start'} Day ${hari}`;
+            el('progresMulai').textContent = `${hari > 1 && bukanPembeli() ? 'Unlock' : adaData ? 'Continue' : 'Start'} Day ${hari}`;
 
             const baris = Object.entries(langkah).map(([nama, daftar]) => [nama, JUDUL_LANGKAH[nama], jumlahEn(daftar.size, 'day') + (dilewati[nama]?.size ? ` · ${dilewati[nama].size} skipped` : ''), persen(daftar.size)]);
             baris.push(['quiz', '10-day quizzes', `${lulus} of ${MILESTONE_DAYS.length} passed`, persen(lulus, MILESTONE_DAYS.length)]);
@@ -18818,14 +19243,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 const selesai = new Set(userProgress.completedDayNumbers || []);
                 g.cincin(540, 734, 246, selesai, 0, { isi: logam, sisa: gaya.redup, besar: 5.5 });
 
-                // Nama panjang dibagi dua baris yang seimbang supaya tetap mudah dibaca.
-                const kata = nama.split(/\s+/);
-                c.font = '500 72px "Bodoni Moda", Georgia, serif';
-                if (kata.length > 1 && c.measureText(nama).width > 740) {
-                    const baris = kata.slice(1).map((_, i) => [kata.slice(0, i + 1).join(' '), kata.slice(i + 1).join(' ')])
-                        .sort((a, b) => Math.abs(a[0].length - a[1].length) - Math.abs(b[0].length - b[1].length))[0];
-                    baris.forEach((teks, i) => g.tulis(teks, 540, 1050 + i * 68, 64, 'angka', gaya.teks, { lebar: 740 }));
-                } else g.tulis(nama, 540, 1112, 96, 'angka', gaya.teks, { lebar: 740 });
+                g.nama(nama, 540, 1112, 96, gaya.teks, 740);
                 g.tulis(getAvatarById(userProgress.selectedAvatar || 'starter').label, 540, 1190, 60, 'miring', gaya.tingkat);
                 if (!Number.isNaN(bergabung.getTime())) {
                     g.tulis(`Member since ${bergabung.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}`, 540, 1256, 38, 'isi', gaya.redup);
@@ -19015,7 +19433,18 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             const area = document.getElementById('certificatePrintArea');
             isiSertifikat(area, certificate.minDays, currentUser.name || 'Your Name', currentUser.region);
             document.getElementById('certificateDateText').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-            document.getElementById('certificateIdText').textContent = generateFormalCertificateNumber(certificate.id);
+            const nomor = generateFormalCertificateNumber(certificate.id), tersimpan = !currentUser.isGuest && !!window.awan?.izin(currentUser.email);
+            document.getElementById('certificateIdText').textContent = nomor;
+            const qr = document.getElementById('certificateQr'), cek = document.getElementById('certificateCek');
+            // Nomor hanya bisa dicek kalau progress tersimpan di akun, jadi QR tidak dipasang sebelum itu.
+            qr.hidden = cek.hidden = !tersimpan;
+            if (tersimpan) {
+                qr.src = buatQR(alamatCekSertifikat(nomor)).toDataURL('image/png');
+                cek.href = `verify.html?id=${nomor}`;
+            } else qr.removeAttribute('src');
+            document.getElementById('certificateCatatan').textContent = tersimpan
+                ? 'Sekolah atau tempat kerja bisa memindai kode QR untuk memastikan sertifikat ini asli.'
+                : 'Kode QR untuk mengecek keaslian muncul setelah kamu masuk dan menyimpan progress ke akun.';
             applyCertificateTheme(document.getElementById('certificateThemeSelect').value);
             applyCertificateOrientation(document.getElementById('certificateOrientationSelect').value);
 
@@ -19041,10 +19470,131 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
             gambarJalurSertifikat(area);
         }
 
+        // Kode QR (versi 6, koreksi M, maks. 106 huruf) dibuat di sini supaya tidak bergantung pada layanan lain.
+        function buatQR(teks) {
+            const N = 41, BLOK = 4, DATA = 27, KOREKSI = 16;
+            const isi = [...new TextEncoder().encode(teks)];
+            if (isi.length > BLOK * DATA - 2) throw new Error('Teks QR terlalu panjang');
+            const bit = [0, 1, 0, 0], tambah = (nilai, n) => { while (n--) bit.push(nilai >> n & 1); };
+            tambah(isi.length, 8);
+            isi.forEach((b) => tambah(b, 8));
+            tambah(0, 4);
+            const kata = Array.from({ length: bit.length / 8 }, (_, i) => parseInt(bit.slice(i * 8, i * 8 + 8).join(''), 2));
+            for (let i = 0; kata.length < BLOK * DATA; i++) kata.push(i % 2 ? 17 : 236);
+
+            // Kode koreksi Reed-Solomon, supaya tetap terbaca kalau cetakannya sedikit rusak.
+            const pangkat = [1], log = [];
+            for (let i = 1; i < 255; i++) pangkat[i] = pangkat[i - 1] * 2 ^ (pangkat[i - 1] > 127 ? 285 : 0);
+            pangkat.forEach((v, i) => { log[v] = i; });
+            const kali = (a, b) => a && b ? pangkat[(log[a] + log[b]) % 255] : 0;
+            let pembagi = [1];
+            for (let i = 0; i < KOREKSI; i++) pembagi = [...pembagi, 0].map((v, j) => v ^ kali(pembagi[j - 1] || 0, pangkat[i]));
+            const blok = Array.from({ length: BLOK }, (_, i) => kata.slice(i * DATA, (i + 1) * DATA));
+            const koreksi = blok.map((b) => {
+                const sisa = [...b, ...Array(KOREKSI).fill(0)];
+                for (let i = 0; i < DATA; i++) pembagi.forEach((v, j) => { if (j) sisa[i + j] ^= kali(v, sisa[i]); });
+                return sisa.slice(DATA);
+            });
+            const urut = [];
+            for (let i = 0; i < DATA; i++) blok.forEach((b) => urut.push(b[i]));
+            for (let i = 0; i < KOREKSI; i++) koreksi.forEach((b) => urut.push(b[i]));
+
+            const kotak = Array.from({ length: N }, () => Array(N).fill(null));
+            const taruh = (x, y, v) => { if (x >= 0 && y >= 0 && x < N && y < N) kotak[y][x] = v ? 1 : 0; };
+            for (let i = 0; i < N; i++) { taruh(6, i, i % 2 === 0); taruh(i, 6, i % 2 === 0); }
+            [[3, 3], [N - 4, 3], [3, N - 4]].forEach(([cx, cy]) => {
+                for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) taruh(cx + x, cy + y, ![2, 4].includes(Math.max(Math.abs(x), Math.abs(y))));
+            });
+            for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) taruh(34 + x, 34 + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+            const format = (i) => 0x5412 >> i & 1; // koreksi M dengan pola penutup 0
+            for (let i = 0; i < 15; i++) {
+                taruh(8, i < 6 ? i : i < 8 ? i + 1 : N - 15 + i, format(i));
+                taruh(i < 8 ? N - 1 - i : i === 8 ? 7 : 14 - i, 8, format(i));
+            }
+            taruh(8, N - 8, 1);
+
+            let n = 0;
+            for (let kanan = N - 1; kanan > 0; kanan -= 2) {
+                if (kanan === 6) kanan = 5;
+                for (let i = 0; i < N; i++) for (const x of [kanan, kanan - 1]) {
+                    const y = (kanan + 1 & 2) ? i : N - 1 - i;
+                    if (kotak[y][x] !== null) continue;
+                    kotak[y][x] = (urut[n >> 3] >> 7 - (n & 7) & 1) ^ ((x + y) % 2 === 0 ? 1 : 0);
+                    n++;
+                }
+            }
+
+            const kanvas = document.createElement('canvas'), k = 12, tepi = 3;
+            kanvas.width = kanvas.height = (N + tepi * 2) * k;
+            const c = kanvas.getContext('2d');
+            c.fillStyle = '#ffffff';
+            c.fillRect(0, 0, kanvas.width, kanvas.width);
+            c.fillStyle = '#102820';
+            kotak.forEach((baris, y) => baris.forEach((v, x) => { if (v) c.fillRect((x + tepi) * k, (y + tepi) * k, k, k); }));
+            return kanvas;
+        }
+
+        // Alamat tetap, karena sertifikat yang sudah dicetak tidak bisa diubah lagi.
+        const alamatCekSertifikat = (nomor) => `https://royaldigitalid100-gif.github.io/mindshiftenglish/verify.html?id=${nomor}`;
+
+        function bagikanSertifikat() {
+            const area = document.getElementById('certificatePrintArea'), hari = Number(area.dataset.level);
+            const gelap = area.dataset.theme === 'royal-academic', putih = area.dataset.theme === 'modern-executive';
+            const nomor = document.getElementById('certificateIdText').textContent;
+            bukaGambar(`${hari}-day certificate`, `mindshift-sertifikat-${hari}-hari.png`, async (g) => {
+                const { c } = g, lemon = '#d5f568', hijau = '#17342b', logam = LOGAM_SERTIFIKAT[hari];
+                const teks = gelap ? '#faf7f0' : hijau, redup = gelap ? '#c9d8cc' : '#3f4d45', x = 540, y = 640;
+                const kertas = c.createRadialGradient(x, y, 80, x, y + 160, 1300);
+                (gelap ? ['#2b6350', '#17342b', '#0b1c17'] : putih ? ['#ffffff', '#ffffff', '#eef1ec'] : ['#fffdf8', '#faf7f0', '#e9dfc8'])
+                    .forEach((w, i) => kertas.addColorStop(i / 2, w));
+                c.fillStyle = kertas;
+                c.fillRect(0, 0, 1080, 1920);
+                g.ukiran(x, y, 560, 190, 26, 12, logam[2], gelap ? .2 : .26);
+                g.logo(x, 152, 104, gelap ? { balon: lemon, wajah: hijau, nama: teks, sub: lemon }
+                    : { ubin: hijau, balon: lemon, wajah: hijau, nama: hijau, sub: '#476a1d' }, true);
+
+                // Medali: lingkaran 100 hari di luar, pinggiran bergerigi, lalu angka hari di tengah.
+                const kilau = g.logam(x - 330, y - 330, x + 330, y + 330, logam);
+                g.bulat(x, y, 356, kertas);
+                g.cincin(x, y, 326, new Set(Array.from({ length: hari }, (_, i) => i + 1)), 0, { isi: kilau, sisa: gelap ? logam[2] : logam[0], besar: 7.5 });
+                c.save();
+                c.shadowColor = 'rgba(6,16,12,.45)';
+                c.shadowBlur = 60;
+                c.shadowOffsetY = 26;
+                c.beginPath();
+                for (let i = 0; i < 720; i++) {
+                    const s = i / 720 * 2 * Math.PI, r = 274 + 7 * Math.cos(60 * s);
+                    c.lineTo(x + r * Math.cos(s), y + r * Math.sin(s));
+                }
+                c.closePath();
+                c.fillStyle = kilau;
+                c.fill();
+                c.restore();
+                g.bulat(x, y, 244, '#102820', logam[3], 3);
+                g.ukiran(x, y, 214, 24, 30, 6, logam[1], .7);
+                g.bulat(x, y, 180, hijau, kilau, 6);
+                g.tulis(String(hari), x, y + 46, 200, 'angka', logam[3], { lebar: 310 });
+                g.tulis('days', x, y + 116, 66, 'miring', '#faf7f0');
+
+                g.tulis('Certificate of Achievement', x, 1108, 72, 'angka', teks);
+                g.tulis('Presented to', x, 1170, 38, 'isi', redup);
+                const asal = document.getElementById('certificateHometown').textContent;
+                g.nama(namaGambar(), x, 1322, 112, teks, 900);
+                if (asal) g.tulis(asal, x, 1392, 40, 'isi', redup, { lebar: 860 });
+                g.garis(330, 1436, 750, 1436, kilau, 4);
+                g.tulis(`for completing ${hari === TOTAL_DAYS ? 'all 100 days' : `${hari} days`} of the`, x, 1502, 42, 'isi', teks);
+                g.tulis('100-Day English Challenge', x, 1560, 48, 'judul', teks);
+                g.tulis(nomor, x, 1628, 32, 'isi', redup);
+                g.tulis('mindshiftenglish.netlify.app', x, 1712, 42, 'judul', gelap ? lemon : hijau);
+            });
+        }
+
         function generateFormalCertificateNumber(certificateId) {
-            const userIdShort = createShortUserId(currentUser?.email || 'guest');
             // Tanpa tanggal, supaya nomornya sama setiap kali sertifikat dibuka.
-            const hashPart = createDeterministicHash(`${certificateId}|${currentUser?.email || ''}`, 8);
+            // Rumus yang sama ada di certificateNumber() pada Apps Script. Kalau diubah, ubah dua-duanya.
+            const email = String(currentUser?.email || '').trim().toLowerCase();
+            const userIdShort = createShortUserId(email || 'guest');
+            const hashPart = createDeterministicHash(`${certificateId}|${email}`, 8);
             return `${certificateId}-${userIdShort}-${hashPart}`;
         }
 
@@ -19272,6 +19822,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 console.warn('Gagal keluar dari akun:', error);
             }
             localStorage.clear();
+            await window.suaraDulu?.hapusSemua();
             if (pesan) alert(pesan);
             location.reload();
         }
@@ -21713,7 +22264,7 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                 </div>
                 <div class="sertifikat-kaki">
                     <div><img class="sertifikat-ttd" src="ikon/ttd-gelap.png" alt="Signature of Mr. Anwari" /><i></i><b>Mr. Anwari</b><span>Program Mentor</span></div>
-                    <div>Printed on <b id="certificateDateText">-</b><i></i><b id="certificateIdText">-</b><span>Certificate ID</span></div>
+                    <div><img class="sertifikat-qr" id="certificateQr" alt="QR code to check this certificate" hidden />Printed on <b id="certificateDateText">-</b><i></i><b id="certificateIdText">-</b><span>Certificate ID</span></div>
                 </div>
             </div>
 
@@ -21734,7 +22285,10 @@ const LISTENING_TRANSCRIPT_DRIVE_MAP = {
                     </select>
                 </div>
                 <button type="button" class="lat-utama" id="certificateUnduh" onclick="downloadCertificatePDF()">Download PDF</button>
+                <button type="button" class="lat-kedua" onclick="bagikanSertifikat()">Share to story</button>
                 <button type="button" class="lat-kedua" onclick="printCertificate()">Print</button>
+                <a class="lat-kedua" id="certificateCek" target="_blank" rel="noopener" hidden>Check online</a>
+                <p id="certificateCatatan"></p>
             </div>
         </div>
     </div>
@@ -21863,6 +22417,7 @@ const SEBAB={
 };
 const SUNYI='Suaramu belum terdengar, jadi belum ada nilai. Dekatkan HP ke mulut, lalu coba lagi.';
 const TIDAK_ADA='Browser ini belum bisa mengenali suara. Buka lewat Chrome di Android, atau Safari di iPhone.';
+const GANTI_CARA=['macet','service-not-allowed','language-not-supported'];
 let berjalan=null;
 
 // Sebagian HP mengirim potongan yang mengulang potongan sebelumnya. Ambil yang terpanjang.
@@ -21875,14 +22430,159 @@ function gabung(potongan){
   },[]).join(' ').replace(/\s+/g,' ');
 }
 
-window.pengenalSuara=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+// ---- Cara kedua: rekam dulu, lalu ubah menjadi teks di perangkat ini (model Whisper) ----
+// Pengenal suara bawaan iPhone sering diam tanpa kabar, terutama setelah audio diputar (bugs.webkit.org 321436).
+// Cara ini hanya butuh mikrofon. Suaranya tidak dikirim ke mana pun.
+const RUTE='mindshift_cara_dengar', SIAP='mindshift_model_suara', MAKS_REKAM=180000, ISTIRAHAT=120000, DIAM=0.006;
+const iPhone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const bisaRekam=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&window.Worker&&window.WebAssembly);
+const bawaan=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+// Kalau pengenal bawaan pernah gagal di perangkat ini, cara kedua dipakai selama seminggu.
+const pakaiRekam=()=>bisaRekam()&&(iPhone||!bawaan()||Date.now()-Number(localStorage.getItem(RUTE)||0)<7*864e5);
+const PEKERJA=`let siap;
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.';
+const muat=async()=>{
+  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.4.0');
+  env.allowLocalModels=false;
+  env.backends.onnx.wasm.numThreads=1;
+  env.backends.onnx.wasm.wasmPaths={mjs:ORT+'mjs',wasm:ORT+'wasm'};
+  return pipeline('automatic-speech-recognition','onnx-community/whisper-tiny.en',{revision:'794207fec2761281fe63a23a94b7e9f53a4efbc1',device:'wasm',dtype:'q8',
+    progress_callback:x=>{if(x.status==='progress_total')self.postMessage({maju:Math.round(x.progress)});}});
+};
+self.onmessage=async({data})=>{
+  try{
+    siap=siap||muat();
+    const kenali=await siap;
+    self.postMessage({siap:true});
+    if(!data.suara)return;
+    const hasil=await kenali(data.suara,{chunk_length_s:30,stride_length_s:5});
+    self.postMessage({id:data.id,teks:hasil.text});
+  }catch(e){self.postMessage({galat:String(e&&e.message||e)});}
+};`;
+let pekerja=null, dengarPekerja=null, jamIstirahat, nomor=0, modelSiap=false, maju=0;
+
+function matikanPekerja(){clearTimeout(jamIstirahat); if(pekerja)pekerja.terminate(); pekerja=null; modelSiap=false; maju=0;}
+function siapkanPekerja(){
+  clearTimeout(jamIstirahat);
+  if(pekerja)return;
+  const alamat=URL.createObjectURL(new Blob([PEKERJA],{type:'text/javascript'}));
+  pekerja=new Worker(alamat,{type:'module'});
+  const gagal=pesan=>{console.warn('Pengenal suara di perangkat gagal:',pesan); matikanPekerja(); dengarPekerja?.({galat:pesan});};
+  pekerja.onerror=e=>gagal(e.message||'worker');
+  pekerja.onmessage=({data})=>{
+    if(data.galat)return gagal(data.galat);
+    if(data.maju!=null)maju=data.maju;
+    if(data.siap){modelSiap=true; localStorage.setItem(SIAP,'1'); segarkanUnduh();}
+    dengarPekerja?.(data);
+  };
+  pekerja.postMessage({});
+}
+// Catatan ukuran unduhan hanya muncul sebelum modelnya pernah tersimpan.
+window.perluUnduhSuara=()=>pakaiRekam()&&!localStorage.getItem(SIAP);
+function segarkanUnduh(){document.querySelectorAll('.suara-unduh').forEach(p=>{p.hidden=!perluUnduhSuara();});}
+
+// Rekaman apa pun menjadi 16.000 angka per detik, satu saluran.
+async function jadiAngka(rekaman){
+  const isi=await rekaman.arrayBuffer(), Wadah=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  let suara;
+  try{suara=await new Wadah(1,16000,16000).decodeAudioData(isi.slice(0));}
+  catch(e){suara=await new Wadah(1,44100,44100).decodeAudioData(isi);}
+  const saluran=Array.from({length:suara.numberOfChannels},(_,i)=>suara.getChannelData(i));
+  const lompat=suara.sampleRate/16000, hasil=new Float32Array(Math.floor(suara.length/lompat));
+  for(let i=0;i<hasil.length;i++){
+    const a=Math.floor(i*lompat), z=Math.max(a+1,Math.floor((i+1)*lompat));
+    let n=0; for(const s of saluran)for(let k=a;k<z;k++)n+=s[k]||0;
+    hasil[i]=n/(saluran.length*(z-a));
+  }
+  return hasil;
+}
+function kerasTerbesar(s){let besar=0; for(let i=0;i+800<=s.length;i+=800){let n=0; for(let k=i;k<i+800;k++)n+=s[k]*s[k]; besar=Math.max(besar,Math.sqrt(n/800));} return besar;}
+// Buang keterangan seperti [Music], dan kalimat yang diulang-ulang oleh model.
+function rapikan(teks){
+  const kalimat=String(teks||'').replace(/\[[^\]]*\]|\([^)]*\)|♪/g,' ').match(/[^.?!]+[.?!]*/g)||[];
+  return kalimat.map(k=>k.trim()).filter((k,i,s)=>k&&!(k===s[i-1]&&k===s[i-2])).join(' ').replace(/\s+/g,' ').trim();
+}
+const sesiAudio=jenis=>{try{if(navigator.audioSession)navigator.audioSession.type=jenis;}catch(e){}};
+
+function dengarRekam({mulai=()=>{},proses=()=>{},selesai,gagal,maks=0},kendali){
+  let aliran=null, perekam=null, awal=0, detik=0, usai=false, menutup=false, jamMaks, jamMacet;
+  const potongan=[], id=++nomor;
+  const lepas=()=>{aliran?.getTracks().forEach(t=>t.stop()); aliran=null; sesiAudio('auto');};
+  function bereskan(){
+    usai=true; clearTimeout(jamMaks); clearTimeout(jamMacet); lepas();
+    document.removeEventListener('visibilitychange',sembunyi);
+    if(perekam)perekam.onstop=perekam.onerror=null;
+    if(berjalan===kendali){berjalan=null; dengarPekerja=null;}
+    if(pekerja){clearTimeout(jamIstirahat); jamIstirahat=setTimeout(matikanPekerja,ISTIRAHAT);} // memori HP dilepas lagi
+  }
+  const batal=()=>{if(!usai)bereskan();};
+  const akhiri=(pesan,kode)=>{if(!usai){bereskan(); gagal(pesan,kode);}};
+  function sembunyi(){if(document.hidden)berhenti();}
+  function berhenti(){
+    if(usai||menutup)return;
+    menutup=true; clearTimeout(jamMaks);
+    if(!perekam)return akhiri(SUNYI,'sunyi'); // mikrofon belum sempat menyala
+    detik=Math.max(1,Math.round((Date.now()-awal)/1000));
+    if(perekam.state!=='inactive')perekam.stop();
+    lepas();
+  }
+  function kabar(){proses(modelSiap?'Mengubah suara menjadi teks…':`Mengunduh pengenal suara… ${maju}%. Hanya sekali, jangan tutup halaman ini.`);}
+  function jagaMacet(){clearTimeout(jamMacet); jamMacet=setTimeout(()=>{matikanPekerja(); akhiri('Pengenal suara terlalu lama. Periksa internetmu, lalu coba lagi.','unduh');},90000);}
+  async function olah(){
+    if(usai)return;
+    menutup=true; clearTimeout(jamMaks); lepas(); kabar();
+    detik=detik||Math.max(1,Math.round((Date.now()-awal)/1000));
+    let suara;
+    try{suara=await jadiAngka(new Blob(potongan,{type:perekam.mimeType||potongan[0]?.type}));}
+    catch(e){console.warn('Rekaman tidak terbaca:',e); return akhiri('Rekamannya tidak terbaca. Coba rekam sekali lagi.','macet');}
+    if(usai)return;
+    if(suara.length<8000||kerasTerbesar(suara)<DIAM)return akhiri(SUNYI,'sunyi');
+    dengarPekerja=data=>{
+      if(usai)return;
+      if(data.galat)return akhiri(navigator.onLine?'Pengenal suara belum bisa dimuat. Coba lagi sebentar.':'Pengenal suara butuh internet. Sambungkan dulu, lalu coba lagi.','unduh');
+      if(data.id===id){
+        const teks=rapikan(data.teks);
+        if(!tokenizeText(teks).length)return akhiri(SUNYI,'sunyi');
+        bereskan(); return selesai({teks,yakin:[],detik});
+      }
+      jagaMacet(); kabar();
+    };
+    siapkanPekerja(); jagaMacet();
+    pekerja.postMessage({id,suara},[suara.buffer]);
+  }
+  kendali.berhenti=berhenti; kendali.batal=batal; berjalan=kendali; dengarPekerja=null;
+  document.addEventListener('visibilitychange',sembunyi);
+  document.querySelectorAll('audio').forEach(a=>a.pause());
+  siapkanPekerja(); // unduhan berjalan selagi pengguna berbicara
+  (async()=>{
+    try{
+      sesiAudio('play-and-record');
+      const milik=await bukaMikrofon();
+      if(usai){milik.getTracks().forEach(t=>t.stop()); return;}
+      aliran=milik; perekam=new MediaRecorder(aliran);
+      perekam.ondataavailable=e=>{if(e.data&&e.data.size)potongan.push(e.data);};
+      perekam.onstop=olah;
+      perekam.onerror=()=>akhiri('Rekaman terputus. Coba lagi sebentar.','macet');
+      perekam.start(); awal=Date.now();
+      jamMaks=setTimeout(berhenti,Math.min(maks||MAKS_REKAM,MAKS_REKAM));
+      mulai();
+    }catch(e){akhiri(window.SEBAB_REKAM?.[e.name]||'Rekaman tidak bisa dimulai. Coba lagi sebentar.',e.name==='NotAllowedError'?'not-allowed':'macet');}
+  })();
+  return kendali;
+}
+
+window.pengenalSuara=()=>bawaan()||bisaRekam();
 window.PESAN_TANPA_PENGENAL=TIDAK_ADA;
 
 // mulai(): mikrofon menyala. teks(t): teks sementara. hening(): lama tidak ada suara.
+// proses(pesan): rekaman sudah selesai dan sedang diubah menjadi teks.
 // selesai({teks,yakin,detik}): ada hasil. gagal(pesan,kode): tidak ada kata yang terdengar.
-window.mulaiDengar=({mulai=()=>{},teks=()=>{},hening=()=>{},selesai,gagal,maks=0})=>{
-  const Pengenal=pengenalSuara();
+window.mulaiDengar=pilihan=>{
+  const {mulai=()=>{},teks=()=>{},hening=()=>{},selesai,gagal,maks=0}=pilihan;
   if(berjalan)berjalan.batal();
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  if(pakaiRekam())return dengarRekam(pilihan,{});
+  const Pengenal=bawaan();
   let simpan=[], kini=[], yakin=[], yakinKini=[], awal=0, menutup=false, usai=false, kosong=0, cobaMik=false;
   let r=null, hidup=false, jamSesi=0, jamUlang, jamHening, jamMaks, jamTutup;
   const isi=()=>gabung([...simpan,...kini]);
@@ -21899,6 +22599,11 @@ window.mulaiDengar=({mulai=()=>{},teks=()=>{},hening=()=>{},selesai,gagal,maks=0
     const hasil=isi();
     // Kalau sudah ada kata yang terdengar, tetap dinilai walaupun pengenal suara terputus.
     if(tokenizeText(hasil).length)selesai({teks:hasil,yakin:[...yakin,...yakinKini],detik:awal?Math.max(1,Math.round((Date.now()-awal)/1000)):1});
+    else if(GANTI_CARA.includes(kode)&&bisaRekam()&&!menutup){
+      // Pengenal bawaan rusak di perangkat ini: lanjut merekam tanpa meminta pengguna menekan tombol lagi.
+      localStorage.setItem(RUTE,Date.now()); segarkanUnduh();
+      dengarRekam({...pilihan,mulai:()=>{if(!awal)mulai();}},kendali);
+    }
     else gagal(pesan||SUNYI,kode||'sunyi');
   }
   function sembunyi(){if(document.hidden&&awal)akhiri();}
@@ -21948,7 +22653,6 @@ window.mulaiDengar=({mulai=()=>{},teks=()=>{},hening=()=>{},selesai,gagal,maks=0
   }
   const kendali={berhenti,batal:()=>{if(!usai)bereskan();}};
   berjalan=kendali;
-  if(window.speechSynthesis)speechSynthesis.cancel();
   document.addEventListener('visibilitychange',sembunyi);
   nyalakan();
   return kendali;
@@ -21957,6 +22661,7 @@ window.isiTombolSuara=(tombol,gambar,tulisan,merekam=false)=>{
   tombol.innerHTML=ikon(gambar)+`<b>${tulisan}</b>`;
   tombol.classList.toggle('merekam',merekam);
 };
+segarkanUnduh();
 })();
 </script>
 <script id="nilai-speaking">
@@ -22024,6 +22729,7 @@ el('spNilai').onclick=()=>{
     },
     teks(isi){kotak.innerHTML=`<p>What we heard: <span lang="en">“${escapeHtml(isi)}”</span></p>`; kotak.style.display='block';},
     hening(){clearInterval(s.jam); el('spNilaiStatus').textContent='Suaramu belum terdengar. Dekatkan HP ke mulut.';},
+    proses(pesan){clearInterval(s.jam); el('spNilai').disabled=true; el('spNilaiStatus').textContent=pesan;},
     selesai({teks,yakin,detik}){
       const h=hitungNilai(teks,yakin,detik,s.hari);
       userProgress.speakingAnalyses=userProgress.speakingAnalyses||{};
@@ -22180,12 +22886,13 @@ function reset(){
 }
 // Mikrofon langsung dilepas supaya bagian lain bisa memakainya.
 function berhenti(){clearTimeout(batas); if(perekam&&perekam.state==='recording')perekam.stop(); aliran?.getTracks().forEach(t=>t.stop()); aliran=null;}
-const SEBAB_REKAM={NotAllowedError:'Mikrofon belum diizinkan. Tekan ikon di sebelah alamat situs, izinkan mikrofon, lalu coba lagi.',NotFoundError:'Mikrofon tidak ditemukan.',NotReadableError:'Mikrofon sedang dipakai aplikasi lain. Tutup aplikasi itu, lalu coba lagi.'};
+const SEBAB_REKAM=window.SEBAB_REKAM={NotAllowedError:'Mikrofon belum diizinkan. Tekan ikon di sebelah alamat situs, izinkan mikrofon, lalu coba lagi.',NotFoundError:'Mikrofon tidak ditemukan.',NotReadableError:'Mikrofon sedang dipakai aplikasi lain. Tutup aplikasi itu, lalu coba lagi.'};
 // HP kadang butuh waktu untuk melepas mikrofon, jadi dicoba sekali lagi.
 async function bukaMikrofon(){
   const minta=()=>navigator.mediaDevices.getUserMedia({audio:true});
   try{return await minta();}catch(e){if(e.name!=='NotReadableError'&&e.name!=='AbortError')throw e; await new Promise(r=>setTimeout(r,700)); return minta();}
 }
+window.bukaMikrofon=bukaMikrofon; // dipakai juga oleh rekaman dulu dan sekarang
 document.addEventListener('hentikan-rekaman',berhenti);
 el('spRekam').onclick=async()=>{
   if(perekam&&perekam.state==='recording')return berhenti();
@@ -22220,6 +22927,253 @@ new MutationObserver(()=>{
   el('spArti').textContent=PANDUAN[d-1][0];
   muatNilaiSpeaking();
 }).observe(langkah,{attributes:true,attributeFilter:['style']});
+})();
+</script>
+<script id="suara-dulu">
+// Rekaman "dulu dan sekarang". Suaranya hanya disimpan di perangkat ini (IndexedDB) dan tidak pernah dikirim.
+// Teks yang dibaca selalu sama, supaya perubahan suaranya bisa dibandingkan dengan adil.
+window.suaraDulu=(()=>{
+const el=id=>document.getElementById(id), DB='mindshift_suara', TITIK=[0,30,60,100], MAKS=60000;
+let perekam=null, aliran=null, batas=null, titik=null, baru=null, alamat=[], putaran=0, isiKini={};
+const pemilik=()=>normalizeEmailKey(currentUser?.email)||'tamu';
+const jumlah=()=>new Set(userProgress?.completedDayNumbers||[]).size;
+const nama=t=>t?`Day ${t}`:'First recording';
+
+function buka(){return new Promise((ya,tidak)=>{
+  const r=indexedDB.open(DB,1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('rekaman');
+  r.onsuccess=()=>ya(r.result); r.onerror=()=>tidak(r.error); r.onblocked=()=>tidak(new Error('blocked'));
+});}
+async function kerja(mode,f){
+  const db=await buka();
+  try{return await new Promise((ya,tidak)=>{
+    const tx=db.transaction('rekaman',mode), r=f(tx.objectStore('rekaman'));
+    tx.oncomplete=()=>ya(r.result); tx.onerror=tx.onabort=()=>tidak(tx.error||r.error);
+  });}finally{db.close();}
+}
+const kunci=t=>`${pemilik()}|${t}`;
+const ambil=t=>kerja('readonly',s=>s.get(kunci(t)));
+async function muat(){
+  const isi={};
+  for(const t of TITIK){const r=await ambil(t); if(r)isi[t]=r;}
+  return isi;
+}
+const blob=r=>new Blob([r.data],{type:r.jenis});
+const tanggal=iso=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const pesan=t=>{el('suaraPesan').textContent=t;};
+
+function lepasAlamat(){alamat.forEach(URL.revokeObjectURL); alamat=[];}
+const alamatUntuk=b=>{const u=URL.createObjectURL(b); alamat.push(u); return u;};
+
+async function tampilkan(){
+  const giliran=++putaran;
+  let isi;
+  try{isi=await muat();}catch(e){el('suaraDaftar').replaceChildren(); pesan('Browser ini tidak bisa menyimpan rekaman. Coba buka lewat Chrome, dan jangan pakai mode penyamaran.'); return;}
+  if(giliran!==putaran)return;
+  isiKini=isi; lepasAlamat();
+  const sudah=jumlah(), punya=TITIK.filter(t=>isi[t]);
+  el('suaraDaftar').replaceChildren(...TITIK.map(t=>{
+    const li=document.createElement('li'), r=isi[t], terbuka=sudah>=t;
+    li.innerHTML='<div><strong></strong><span></span></div>';
+    li.querySelector('strong').textContent=nama(t);
+    li.querySelector('span').textContent=r?`${r.hari} of 100 days completed, ${tanggal(r.waktu)}`:terbuka?'Belum direkam':`Terbuka setelah ${t} hari selesai`;
+    if(r){
+      const a=document.createElement('audio'); a.controls=true; a.preload='metadata'; a.src=alamatUntuk(blob(r)); a.setAttribute('aria-label',nama(t)); li.append(a);
+      const b=document.createElement('button'); b.type='button'; b.className='lat-polos'; b.textContent='Delete'; b.setAttribute('aria-label',`Delete ${nama(t)}`); b.onclick=()=>hapus(t); li.append(b);
+    }else if(terbuka){
+      const b=document.createElement('button'); b.type='button'; b.className='lat-kedua'; b.innerHTML=ikon('speaking')+'<b>Record</b>'; b.setAttribute('aria-label',`Record: ${nama(t)}`); b.onclick=()=>siapRekam(t); li.append(b);
+    }else li.className='kunci';
+    return li;
+  }));
+  el('suaraBanding').hidden=punya.length<2;
+  if(titik===null)el('suaraRekam').hidden=true;
+}
+
+function siapRekam(t){
+  titik=t; baru=null;
+  el('suaraRekam').hidden=false;
+  el('suaraRekamJudul').textContent=nama(t);
+  el('suaraNama').textContent=currentUser?.isGuest||!currentUser?.name?'…':currentUser.name;
+  el('suaraAsal').textContent=currentUser?.region||'Indonesia';
+  el('suaraDengar').hidden=el('suaraSimpan').hidden=true;
+  isiTombolSuara(el('suaraMulai'),'speaking','Start recording');
+  pesan('Baca teksnya dengan suara biasa. Tidak perlu sempurna.');
+  el('suaraRekamJudul').focus();
+}
+
+function berhenti(){
+  clearTimeout(batas);
+  if(perekam&&perekam.state==='recording')perekam.stop();
+  aliran?.getTracks().forEach(x=>x.stop()); aliran=null;
+}
+document.addEventListener('hentikan-rekaman',()=>{berhenti(); document.querySelectorAll('#suaraBagian audio').forEach(a=>a.pause());});
+
+async function rekam(){
+  if(perekam&&perekam.state==='recording')return berhenti();
+  const tombol=el('suaraMulai'); tombol.disabled=true;
+  document.dispatchEvent(new Event('hentikan-rekaman'));
+  try{
+    aliran=await bukaMikrofon();
+    if(!el('suaraRekam').offsetParent)return berhenti(); // sudah pindah halaman saat izin ditunggu
+    const potongan=[], ini=perekam=new MediaRecorder(aliran), mulai=Date.now();
+    ini.ondataavailable=e=>{if(e.data&&e.data.size)potongan.push(e.data);};
+    ini.onstop=async()=>{
+      isiTombolSuara(tombol,'speaking','Record again');
+      if(!potongan.length||Date.now()-mulai<2000){pesan('Rekamannya terlalu pendek. Coba baca seluruh teksnya.'); return;}
+      const b=new Blob(potongan,{type:ini.mimeType||potongan[0].type});
+      baru={data:await b.arrayBuffer(),jenis:b.type,waktu:new Date().toISOString(),hari:jumlah()};
+      el('suaraDengar').src=alamatUntuk(b); el('suaraDengar').hidden=el('suaraSimpan').hidden=false;
+      pesan('Dengarkan dulu. Kalau sudah cocok, tekan Keep this recording.');
+    };
+    ini.start(); batas=setTimeout(berhenti,MAKS);
+    el('suaraDengar').hidden=el('suaraSimpan').hidden=true;
+    isiTombolSuara(tombol,'stop','Stop',true); pesan('Recording…');
+  }catch(e){
+    berhenti();
+    pesan(SEBAB_REKAM[e.name]||'Perekam tidak bisa dipakai di browser ini. Coba buka lewat Chrome.');
+  }finally{tombol.disabled=false;}
+}
+
+async function simpan(){
+  if(!baru||titik===null)return;
+  try{
+    await kerja('readwrite',s=>s.put(baru,kunci(titik)));
+    // Minta browser tidak membuang rekaman ini saat penyimpanan HP penuh.
+    navigator.storage?.persist?.().catch(()=>{});
+  }catch(e){pesan('Rekaman belum tersimpan. Penyimpanan HP mungkin penuh. Kosongkan sedikit, lalu tekan Keep this recording lagi.'); return;}
+  const t=titik; titik=null; baru=null;
+  await tampilkan();
+  const lanjut=TITIK.find(x=>x>jumlah());
+  pesan(t===0&&lanjut?`Tersimpan. Rekam lagi setelah ${lanjut} hari selesai, lalu dengarkan bedanya.`:'Tersimpan. Dengarkan bedanya dengan rekaman sebelumnya.');
+  beranda();
+}
+
+async function hapus(t){
+  if(!confirm(`Hapus rekaman "${nama(t)}"? Rekaman ini tidak bisa dikembalikan.`))return;
+  try{await kerja('readwrite',s=>s.delete(kunci(t))); await tampilkan(); pesan('Rekaman dihapus.'); beranda();}
+  catch(e){pesan('Rekaman belum terhapus. Coba lagi.');}
+}
+
+// Rekaman pertama dan terbaru digabung jadi satu berkas WAV, dengan jeda singkat di tengah.
+async function gabung(){
+  const ada=TITIK.filter(t=>isiKini[t]), RATE=24000, Ctx=window.AudioContext||window.webkitAudioContext, ctx=new Ctx();
+  try{
+    const buf=[];
+    for(const t of [ada[0],ada[ada.length-1]])buf.push(await ctx.decodeAudioData(isiKini[t].data.slice(0)));
+    const jeda=.8, total=Math.ceil((buf[0].duration+jeda+buf[1].duration)*RATE), luar=new OfflineAudioContext(1,total,RATE);
+    [[buf[0],0],[buf[1],buf[0].duration+jeda]].forEach(([b,saat])=>{const s=luar.createBufferSource(); s.buffer=b; s.connect(luar.destination); s.start(saat);});
+    const data=(await luar.startRendering()).getChannelData(0), wav=new DataView(new ArrayBuffer(44+data.length*2));
+    const kata=(p,x)=>[...x].forEach((h,i)=>wav.setUint8(p+i,h.charCodeAt(0)));
+    kata(0,'RIFF'); wav.setUint32(4,36+data.length*2,true); kata(8,'WAVEfmt '); wav.setUint32(16,16,true); wav.setUint16(20,1,true); wav.setUint16(22,1,true);
+    wav.setUint32(24,RATE,true); wav.setUint32(28,RATE*2,true); wav.setUint16(32,2,true); wav.setUint16(34,16,true); kata(36,'data'); wav.setUint32(40,data.length*2,true);
+    for(let i=0;i<data.length;i++)wav.setInt16(44+i*2,Math.max(-1,Math.min(1,data[i]))*32767,true);
+    return new File([wav.buffer],'mindshift-dulu-dan-sekarang.wav',{type:'audio/wav'});
+  }finally{ctx.close?.();}
+}
+
+function banding(){
+  const ada=TITIK.filter(t=>isiKini[t]), pasang=[...document.querySelectorAll('#suaraDaftar audio')], a=pasang[0], z=pasang[pasang.length-1];
+  if(ada.length<2)return;
+  pasang.forEach(x=>{x.pause(); x.onended=null;});
+  a.currentTime=z.currentTime=0;
+  pesan(`Now playing: ${nama(ada[0])}`);
+  a.onended=()=>{a.onended=null; pesan(`Now playing: ${nama(ada[ada.length-1])}`); z.onended=()=>{z.onended=null; pesan('Terdengar bedanya? Terus lanjutkan!');}; z.play().catch(gagalPutar);};
+  a.play().catch(gagalPutar);
+}
+const gagalPutar=()=>pesan('Rekaman belum bisa diputar. Tekan tombol putar di tiap rekaman.');
+
+async function unduh(){
+  const tombol=el('suaraUnduh'); tombol.disabled=true; pesan('Creating the file…');
+  try{
+    const berkas=await gabung(), u=URL.createObjectURL(berkas), a=document.createElement('a');
+    a.href=u; a.download=berkas.name; a.click(); setTimeout(URL.revokeObjectURL,60000,u);
+    pesan('Berkasnya ada di folder unduhan. Isinya rekaman pertama, lalu rekaman terbarumu.');
+  }catch(e){console.warn('Gagal menggabungkan rekaman',e); pesan('Berkas gagal dibuat di browser ini. Coba buka lewat Chrome.');}
+  finally{tombol.disabled=false;}
+}
+
+// Ajakan di Home hanya muncul kalau ada rekaman yang sudah waktunya dibuat.
+async function beranda(){
+  const kartu=el('berandaSuara');
+  if(!currentUser||currentUser.isGuest||!window.MediaRecorder||!window.indexedDB){kartu.hidden=true; return;}
+  const siapa=pemilik();
+  let isi; try{isi=await muat();}catch(e){kartu.hidden=true; return;}
+  if(siapa!==pemilik())return;
+  const sudah=jumlah(), t=[...TITIK].reverse().find(x=>x<=sudah), kosong=!isi[0]?0:!isi[t]?t:null;
+  kartu.hidden=kosong===null||!sudah;
+  if(kosong===null)return;
+  el('berandaSuaraTeks').textContent=kosong===0
+    ?'Rekam suaramu sekarang, kurang dari 1 menit. Nanti bandingkan dengan suaramu di Day 30, 60, dan 100.'
+    :`Kamu sudah menyelesaikan ${sudah} hari. Rekam teks yang sama, lalu dengarkan bedanya dengan rekaman pertamamu.`;
+}
+function bukaBagian(){showPage('statistics'); pilihTabProgres('statistik'); el('suaraBagian').scrollIntoView({block:'start'}); el('suaraJudul').focus({preventScroll:true});}
+
+el('suaraMulai').onclick=rekam; el('suaraSimpan').onclick=simpan; el('suaraBatal').onclick=()=>{berhenti(); titik=null; baru=null; el('suaraRekam').hidden=true; pesan('');};
+el('suaraPutar').onclick=banding; el('suaraUnduh').onclick=unduh;
+let pemilikTampil='';
+function semua(){
+  if(titik!==null&&pemilikTampil===pemilik())return tampilkan(); // sedang merekam, jangan diputus
+  pemilikTampil=pemilik(); titik=null; baru=null; el('suaraRekam').hidden=true; pesan(''); return tampilkan();}
+const api={tampilkan:semua,beranda,bukaBagian,hapusSemua:()=>new Promise(ya=>{const r=indexedDB.deleteDatabase(DB); r.onsuccess=r.onerror=r.onblocked=()=>ya();})};
+setTimeout(beranda);
+return api;
+})();
+</script>
+<script id="tanpa-internet">
+// Aplikasi disimpan di perangkat lewat sw.js, supaya tetap terbuka saat sinyal buruk.
+window.offline=(()=>{
+const el=id=>document.getElementById(id), SIMPAN='mindshift-audio', HARI=3;
+const bisa='serviceWorker' in navigator&&'caches' in window;
+const alamat=d=>new URL(`audio/day-${d}.mp3`,document.baseURI).href;
+let sibuk=false;
+
+async function tersimpan(){
+  const c=await caches.open(SIMPAN);
+  return (await c.keys()).map(r=>Number(r.url.match(/day-(\d+)\.mp3$/)?.[1])).filter(Boolean).sort((a,b)=>a-b);
+}
+const tujuan=()=>{const h=hariBerikutnya()||0; return h?Array.from({length:HARI},(_,i)=>h+i).filter(d=>d<=TOTAL_DAYS&&(d===1||punyaAkses())):[];};
+const sebut=d=>d.length?`Day ${d.join(', ')}`:'';
+
+async function tampilkan(teks){
+  if(sibuk&&!teks)return;
+  const status=el('offlineStatus'), tombol=el('offlineSimpan'), buang=el('offlineBuang');
+  if(!bisa){status.textContent='Browser ini belum mendukung belajar offline. Coba buka lewat Chrome atau Safari terbaru.'; tombol.hidden=buang.hidden=true; return;}
+  const siap=!!navigator.serviceWorker.controller, punya=await tersimpan().catch(()=>[]), mau=tujuan(), kurang=mau.filter(d=>!punya.includes(d));
+  status.textContent=teks||[siap?'Aplikasi sudah tersimpan di perangkat ini.':'Aplikasi sedang disimpan. Buka lagi halaman ini sebentar lagi.',punya.length?`Audio tersimpan: ${sebut(punya)}.`:'Belum ada audio yang tersimpan.'].join(' ');
+  tombol.hidden=!mau.length||!kurang.length; tombol.textContent=`Save audio for ${sebut(kurang)}`;
+  buang.hidden=!punya.length;
+}
+
+async function simpan(){
+  if(sibuk)return;
+  sibuk=true; el('offlineSimpan').disabled=true;
+  const mau=tujuan(); let teks='';
+  try{
+    const c=await caches.open(SIMPAN), punya=await tersimpan(), kurang=mau.filter(d=>!punya.includes(d));
+    for(const [i,d] of kurang.entries()){
+      await tampilkan(`Saving Day ${d} (${i+1} of ${kurang.length})… Jangan tutup halaman ini.`);
+      const r=await fetch(alamat(d));
+      if(r.status!==200)throw new Error('HTTP '+r.status);
+      await c.put(alamat(d),r);
+    }
+    // Audio hari yang sudah lewat dibuang supaya memori HP tidak penuh.
+    for(const d of punya)if(!mau.includes(d))await c.delete(alamat(d));
+    navigator.storage?.persist?.().catch(()=>{});
+  }catch(e){
+    console.warn('Audio gagal disimpan',e);
+    teks=e.name==='QuotaExceededError'?'Penyimpanan HP penuh. Kosongkan sedikit, lalu coba lagi.':'Audio belum tersimpan semua. Periksa internetmu, lalu coba lagi.';
+  }finally{sibuk=false; el('offlineSimpan').disabled=false;}
+  await tampilkan(); if(teks)el('offlineStatus').textContent=teks;
+}
+async function buang(){await caches.delete(SIMPAN); await tampilkan();}
+
+function kabar(){showNotification(navigator.onLine?'Internet tersambung lagi.':'Kamu sedang offline. Progress tetap tersimpan di perangkat ini. Video dan penilaian suara butuh internet.','info');}
+window.addEventListener('offline',kabar); window.addEventListener('online',kabar);
+if(!navigator.onLine)setTimeout(kabar,1200);
+el('offlineSimpan').onclick=simpan; el('offlineBuang').onclick=buang;
+// Hanya di alamat https, supaya berkas yang dibuka langsung dari komputer tidak terganggu.
+if(bisa&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Mode offline belum aktif',e));
+return {tampilkan,tersimpan};
 })();
 </script>
 <script id="refleksi-emoji">
@@ -22261,7 +23215,8 @@ langkah.addEventListener('change',segarkanLatihan);
     <li><strong>Progress dan jawaban latihanmu,</strong> supaya tidak hilang saat ganti HP.</li>
     <li><strong>Nama, email, asal daerah, nomor WhatsApp dan foto</strong> (kalau kamu mengisinya).</li>
   </ul>
-  <p>Pengelola program bisa melihat data ini untuk membantu dan memantau peserta. Rekaman suaramu tidak disimpan.</p>
+  <p>Pengelola program bisa melihat data ini untuk membantu dan memantau peserta, dan bisa mengingatkanmu lewat WhatsApp kalau kamu lama tidak belajar. Rekaman suaramu tidak dikirim ke kami.</p>
+  <p>Orang yang memegang nomor sertifikatmu bisa mengecek keasliannya. Yang terlihat hanya nama, program, dan tanggal tercatat.</p>
   <label class="lat-cek"><input type="checkbox" id="izinSetuju" aria-describedby="izinSalah"><span>Saya setuju dan sudah membaca <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. Saya berumur 18 tahun ke atas, atau sudah diizinkan orang tua atau wali.</span></label>
   <p id="izinSalah" role="alert" hidden>Centang kotak di atas dulu kalau kamu setuju.</p>
   <button type="button" class="lat-utama" id="izinLanjut">Agree and save</button>
@@ -22274,7 +23229,7 @@ langkah.addEventListener('change',segarkanLatihan);
 // Isi progress disimpan utuh sebagai teks JSON supaya formatnya tidak berubah.
 window.awan=(()=>{
 const el=id=>document.getElementById(id);
-const VERSI_IZIN='2026-12-28', JEDA_SIMPAN=5000, JEDA_BACA=60000, TUNGGU=10000;
+const VERSI_IZIN='2026-12-29', JEDA_SIMPAN=5000, JEDA_BACA=60000, TUNGGU=10000;
 const kunci=email=>'mindshift_awan_'+normalizeEmailKey(email);
 const ambil=email=>parseJsonSafely(localStorage.getItem(kunci(email)),null)||{};
 const taruh=(email,isi)=>localStorage.setItem(kunci(email),JSON.stringify({...ambil(email),...isi}));
@@ -22511,7 +23466,242 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(pengatur&&izin(currentUser.email))selaras();}
   else if(Date.now()-bacaTerakhir>JEDA_BACA){dibaca=''; selaras();}
 });
-return {tandai,selaras,sebelumMasuk,tuntaskan,hapus,tampilkan,akun,izin,gabung};
+return {tandai,tawarkan,selaras,sebelumMasuk,tuntaskan,hapus,tampilkan,akun,izin,gabung};
+})();
+</script>
+<dialog id="aksesPenuh" class="profil-potong" aria-labelledby="aksesJudul">
+  <h3 id="aksesJudul">Unlock Day 2 to 100</h3>
+  <p>Day 1 gratis untuk semua. Day 2 sampai Day 100 terbuka untuk email yang terdaftar sebagai pembeli.</p>
+  <p class="akses-akun">Akunmu sekarang: <strong id="aksesEmail"></strong></p>
+  <p id="aksesPesan" role="status"></p>
+  <a class="lat-utama" id="aksesBeli" target="_blank" rel="noopener">Get full access</a>
+  <button type="button" class="lat-kedua" id="aksesPeriksa">I have paid, check again</button>
+  <button type="button" class="lat-polos" id="aksesTutup">Close</button>
+  <p>Sudah bayar tapi masih terkunci? Pastikan email di atas sama dengan yang kamu isi saat membayar. Kalau berbeda, kirim email ke <a href="mailto:mindshiftenglish.club@gmail.com">mindshiftenglish.club<wbr>@gmail.com</a>. Progress kamu tetap tersimpan.</p>
+</dialog>
+<script id="akses-penuh">
+// Day 1 gratis. Day 2 dan seterusnya untuk email yang tercatat di tab Buyers.
+// Jawaban terakhir disimpan di perangkat, jadi pembeli tetap bisa belajar tanpa internet.
+window.aksesPenuh=(()=>{
+const el=id=>document.getElementById(id);
+const BELI='https://mindshiftenglish.netlify.app', PERIKSA_ULANG=12*36e5, TUNGGU=25000;
+const kotak=el('aksesPenuh');
+let berjalan=null, tujuan=0;
+el('aksesBeli').href=BELI;
+
+function catat(email,nilai){
+  if(typeof nilai!=='boolean')return false;
+  const lama=catatanAkses(email);
+  localStorage.setItem(kunciAkses(email),JSON.stringify({aktif:nilai,waktu:Date.now()}));
+  if(lama.aktif!==nilai&&normalizeEmailKey(currentUser?.email)===normalizeEmailKey(email))segarkan();
+  return true;
+}
+function segarkan(){
+  const hal=document.querySelector('.page.active')?.id;
+  if(hal==='overviewPage')updateOverviewFlow();
+  if(hal==='statisticsPage')updateStatistics();
+  if(hal==='challengePage'){
+    if(selectedChallengeDay>hariTerbuka()){showPage('overview'); showNotification('Day 2 sampai 100 sekarang terkunci untuk akun ini.','warning');}
+    else updateChallengeHero();
+  }
+}
+// Mengembalikan true, false, atau null kalau belum bisa diperiksa.
+function periksa(paksa){
+  const u=window.awan&&awan.akun(); if(!u)return Promise.resolve(null);
+  const c=catatanAkses(u.email);
+  if(!paksa&&c.aktif&&Date.now()-c.waktu<PERIKSA_ULANG)return Promise.resolve(true);
+  if(berjalan?.email===u.email)return berjalan.janji;
+  const batal=new AbortController(), batas=setTimeout(()=>batal.abort(),TUNGGU);
+  const janji=(async()=>{
+    try{
+      const r=await fetch(buildSpreadsheetEndpoint(),{method:'POST',signal:batal.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({eventType:'check_access',idToken:await u.getIdToken()})});
+      const isi=await r.json();
+      return isi.ok&&catat(u.email,isi.access)?isi.access:null;
+    }catch(e){console.warn('Akses belum bisa diperiksa:',e.message); return null;}
+    finally{clearTimeout(batas); if(berjalan?.janji===janji)berjalan=null;}
+  })();
+  berjalan={email:u.email,janji};
+  return janji;
+}
+async function cek(){
+  const email=currentUser.email, tombol=el('aksesPeriksa');
+  tombol.disabled=true; el('aksesPesan').textContent='Checking your access…';
+  const hasil=await periksa(true);
+  tombol.disabled=false;
+  if(!kotak.open||currentUser?.email!==email)return;
+  if(hasil){
+    kotak.close(); showNotification('Full access is active. Selamat belajar!','success');
+    if(tujuan<=hariTerbuka())goToChallenge(tujuan);
+    return;
+  }
+  el('aksesPesan').textContent=hasil===false?'Email ini belum terdaftar sebagai pembeli.'
+    :navigator.onLine?'Akses belum bisa diperiksa. Tunggu sebentar, lalu tekan check again.'
+    :'Tidak ada internet. Sambungkan dulu untuk memeriksa akses.';
+}
+function buka(hari){
+  tujuan=hari; el('aksesEmail').textContent=currentUser?.email||'';
+  if(!kotak.open)kotak.showModal();
+  cek();
+}
+el('aksesPeriksa').onclick=cek; el('aksesTutup').onclick=()=>kotak.close();
+return {buka,periksa,catat};
+})();
+</script>
+<dialog id="ikutPeringkat" class="profil-potong" aria-labelledby="ikutJudul">
+  <h3 id="ikutJudul">Join the leaderboard?</h3>
+  <p>Peserta lain yang login akan melihat:</p>
+  <ul>
+    <li><strong>Nama singkatmu:</strong> <span id="ikutNama"></span></li>
+    <li><strong>Jumlah hari belajar dan streak-mu.</strong></li>
+  </ul>
+  <p>Email, nomor WhatsApp, foto, dan nilaimu tidak ditampilkan. Kamu bisa keluar kapan saja di halaman Progress. Kalau umurmu di bawah 18 tahun, minta izin orang tua atau wali dulu.</p>
+  <p id="ikutPesan" role="status"></p>
+  <button type="button" class="lat-utama" id="ikutYa">Join leaderboard</button>
+  <button type="button" class="lat-kedua" id="ikutNanti">Not now</button>
+</dialog>
+<script id="papan-peringkat">
+// Leaderboard. Datanya dari spreadsheet, hanya untuk peserta yang setuju ditampilkan.
+window.peringkat=(()=>{
+const el=id=>document.getElementById(id), SEGAR=60000, TUNGGU=25000, MINIMAL=3;
+const kotak=el('ikutPeringkat');
+let data=null, milik='', waktu=0, berjalan=null, gagal=false, skripLama=false, tab='week', tungguIzin=false;
+
+const email=()=>normalizeEmailKey(currentUser?.email);
+const akun=()=>window.awan&&awan.akun();
+const boleh=()=>!!akun()&&awan.izin(currentUser.email); // tanpa izin menyimpan, tidak ada yang dikirim
+const halaman=()=>document.querySelector('.page.active')?.id;
+// Sama dengan shortName() di script spreadsheet.
+function namaSingkat(){
+  const nama=String(currentUser?.name||'').replace(/[<>]/g,'').trim(), kata=nama.split(/\s+/);
+  if(!kata[0]||kata[0].includes('@')||nama.toLowerCase()===email().split('@')[0])return 'Learner';
+  return kata[0].slice(0,16)+(kata.length>1?` ${kata[kata.length-1].charAt(0).toUpperCase()}.`:'');
+}
+async function kirim(isi){
+  const u=akun(); if(!u)throw new Error('belum login');
+  const batal=new AbortController(), batas=setTimeout(()=>batal.abort(),TUNGGU);
+  try{
+    const r=await fetch(buildSpreadsheetEndpoint(),{method:'POST',signal:batal.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...isi,idToken:await u.getIdToken()})});
+    return await r.json();
+  }finally{clearTimeout(batas);}
+}
+function terima(isi,pemilik){
+  if(isi.ok&&isi.leaderboard!==true)skripLama=true; // script spreadsheet belum diperbarui, jangan bertanya terus
+  if(isi.leaderboard!==true)throw new Error(isi.error||'jawaban tidak dikenal');
+  if(pemilik!==email())return;
+  data=isi; milik=pemilik; waktu=Date.now(); gagal=false;
+}
+function ambil(paksa){
+  if(!boleh()||berjalan||skripLama&&!paksa)return berjalan;
+  if(milik!==email()){data=null; waktu=0;}
+  if(!paksa&&Date.now()-waktu<SEGAR)return null;
+  const pemilik=email(), jumlah=waktu;
+  berjalan=kirim({eventType:'leaderboard'}).then(isi=>{if(waktu===jumlah)terima(isi,pemilik);}) // jangan menimpa hasil Join yang lebih baru
+    .catch(e=>{gagal=true; console.warn('Leaderboard belum bisa dimuat:',e.message);})
+    .finally(()=>{berjalan=null; gambar();});
+  return berjalan;
+}
+
+/* ---------- Tampilan ---------- */
+function baris(b){
+  const li=document.createElement('li'), no=document.createElement('b'), nama=document.createElement('span'), hari=document.createElement('span');
+  if(b.me)li.className='saya';
+  no.textContent=b.rank; nama.textContent=b.name+(b.me?' (you)':''); nama.className='nama';
+  hari.textContent=(tab==='week'?`${b.days} of 7 days`:jumlahEn(b.days,'day'))+(b.streak>1?` · ${b.streak}-day streak`:'');
+  li.append(no,nama,hari); return li;
+}
+function daftar(papan,banyak){
+  const atas=papan.top.slice(0,banyak), baru=atas.map(baris);
+  if(papan.me&&!atas.some(b=>b.me)){const li=baris({...papan.me,me:true}); li.classList.add('jauh'); baru.push(li);}
+  return baru;
+}
+function kalimat(papan){
+  if(data.people<MINIMAL)return `Leaderboard tampil setelah ${MINIMAL} peserta bergabung. Sekarang baru ${data.people}.`;
+  if(!data.joined)return 'Belajar bareng peserta lain dan lihat posisimu.';
+  if(!papan.me)return tab==='week'?'Selesaikan satu hari untuk masuk peringkat minggu ini.':'Selesaikan Day 1 untuk masuk peringkat.';
+  if(papan.me.rank===1)return 'Kamu di posisi pertama. Pertahankan!';
+  return papan.me.behind?`Kamu #${papan.me.rank}. Selisih ${papan.me.behind} hari dengan posisi di atasmu.`:`Kamu #${papan.me.rank}. Jumlah harimu sama dengan posisi di atasmu, yang membedakan streak.`;
+}
+const punya=()=>data&&milik===email()&&boleh();
+function beranda(){
+  const ada=punya()&&(userProgress?.completedDayNumbers||[]).length>0;
+  el('berandaPeringkat').hidden=!ada; if(!ada)return;
+  const simpan=tab; tab='week';
+  el('berandaPeringkatTeks').textContent=kalimat(data.week);
+  el('berandaPeringkatDaftar').replaceChildren(...daftar(data.week,3));
+  tab=simpan;
+  el('berandaPeringkatIkut').hidden=data.joined;
+  el('berandaPeringkatLihat').hidden=data.people<MINIMAL;
+}
+function bagian(){
+  const siap=punya(), cukup=siap&&data.people>=MINIMAL;
+  el('peringkatTab').hidden=!cukup;
+  ['week','all'].forEach(t=>el('peringkat-'+t).setAttribute('aria-pressed',String(t===tab)));
+  el('peringkatDaftar').replaceChildren(...(siap?daftar(data[tab],10):[]));
+  el('peringkatTeks').textContent=!akun()?'Masuk dengan Google untuk melihat leaderboard.'
+    :!boleh()?'Leaderboard memakai progress yang tersimpan online. Tekan Join leaderboard untuk mulai.'
+    :siap?kalimat(data[tab]):gagal?(navigator.onLine?'Leaderboard belum bisa dimuat. Coba lagi sebentar.':'Leaderboard butuh internet.'):'Loading…';
+  el('peringkatUlang').hidden=siap||!gagal||!boleh();
+  el('peringkatIkut').hidden=!akun()||boleh()&&(!siap||data.joined);
+  el('peringkatKeluar').hidden=!siap||!data.joined;
+  el('peringkatCatatan').textContent=cukup?(tab==='week'?'Dihitung dari hari belajar dalam 7 hari terakhir. Kalau sama, streak yang lebih panjang di atas.':'Dihitung dari jumlah Day yang selesai.')
+    +` Diperbarui ${new Date(waktu).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}.`:'';
+}
+function gambar(){beranda(); bagian();}
+function pilih(t){tab=t; bagian();}
+function lihat(){
+  showPage('statistics');
+  const pelan=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(()=>{el('peringkatBagian').scrollIntoView({block:'start',behavior:pelan?'smooth':'auto'}); el('peringkatJudul').focus({preventScroll:true});});
+}
+
+/* ---------- Bergabung dan keluar ---------- */
+function ikut(){
+  if(!akun())return;
+  // Peringkat memakai progress yang tersimpan, jadi izin menyimpan perlu ada lebih dulu.
+  if(!awan.izin(currentUser.email)){tungguIzin=true; awan.tawarkan(true); return;}
+  el('ikutNama').textContent=namaSingkat(); el('ikutPesan').textContent=''; el('ikutYa').disabled=false;
+  if(!kotak.open)kotak.showModal();
+}
+el('izinSimpan').addEventListener('close',()=>{if(!tungguIzin)return; tungguIzin=false; if(currentUser&&awan.izin(currentUser.email))ikut();});
+async function ubah(join){
+  const pemilik=email();
+  for(let coba=0;coba<4;coba++){
+    const isi=await kirim({eventType:'leaderboard_join',join});
+    if(isi.error!=='No progress yet'){terima(isi,pemilik); return;}
+    scheduleSpreadsheetSync(); // progress-nya belum sampai di spreadsheet
+    await new Promise(r=>setTimeout(r,5000));
+  }
+  throw new Error('progress belum tersimpan');
+}
+el('ikutYa').onclick=async()=>{
+  el('ikutYa').disabled=true; el('ikutPesan').textContent='Joining…';
+  try{
+    await ubah(true); kotak.close(); gambar();
+    showNotification(data?.joined?'Kamu sudah masuk leaderboard.':'Akun ini belum bisa tampil di leaderboard. Hubungi kami lewat halaman Help.',data?.joined?'success':'warning');
+  }catch(e){
+    console.warn('Gagal bergabung:',e.message);
+    el('ikutPesan').textContent=navigator.onLine?'Belum berhasil. Tunggu sebentar, lalu coba lagi.':'Tidak ada internet. Sambungkan dulu, lalu coba lagi.';
+  }finally{el('ikutYa').disabled=false;}
+};
+el('ikutNanti').onclick=()=>kotak.close();
+el('peringkatKeluar').onclick=async()=>{
+  const tombol=el('peringkatKeluar'); tombol.disabled=true;
+  try{await ubah(false); gambar(); showNotification('Namamu sudah tidak tampil di leaderboard.','success');}
+  catch(e){showNotification('Belum berhasil keluar. Periksa internetmu, lalu coba lagi.','error');}
+  finally{tombol.disabled=false;}
+};
+el('peringkatUlang').onclick=()=>{gagal=false; bagian(); ambil(true);};
+
+// Diperbarui sekali semenit selama Home atau Progress sedang dilihat.
+const terlihat=()=>!document.hidden&&navigator.onLine&&['overviewPage','statisticsPage'].includes(halaman());
+setInterval(()=>{if(terlihat())ambil();},15000);
+document.addEventListener('visibilitychange',()=>{if(terlihat())ambil();});
+return {
+  beranda(){beranda(); if((userProgress?.completedDayNumbers||[]).length)ambil();},
+  tampilkan(){bagian(); ambil();},
+  segar(){if(data?.joined)waktu=0; if(terlihat())ambil();}, // progress baru saja terkirim
+  pilih,lihat,ikut
+};
 })();
 </script>
 <script id="login-google">
@@ -22545,7 +23735,7 @@ tombol.onclick=async()=>{
 auth.onAuthStateChanged(async u=>{
   const emailAktif=currentUser&&!currentUser.isGuest?normalizeEmailKey(currentUser.email):'';
   if(!u){ if(emailAktif)handleLogout(true); return; }
-  if(emailAktif===normalizeEmailKey(u.email)){awan.selaras(); return;}
+  if(emailAktif===normalizeEmailKey(u.email)){aksesPenuh.periksa(); awan.selaras(); peringkat.beranda(); return;}
   pesan('Loading your progress…');
   await awan.sebelumMasuk(u);
   pesan('');
@@ -22553,6 +23743,7 @@ auth.onAuthStateChanged(async u=>{
   document.getElementById('emailInput').value=u.email;
   document.getElementById('nameInput').value=u.displayName||u.email.split('@')[0];
   handleLogin();
+  aksesPenuh.periksa();
   awan.selaras();
 });
 })();

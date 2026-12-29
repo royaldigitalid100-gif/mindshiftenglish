@@ -54,6 +54,8 @@ a:focus-visible{outline:3px solid #6f9c2f;outline-offset:2px}
 <dd>Nama lengkap dan asal daerah. Nomor WhatsApp dan foto kartu anggota tidak wajib.</dd>
 <dt>Hasil belajar</dt>
 <dd>Hari yang selesai, tanggal belajar, XP, nilai quiz, tulisan, refleksi, serta teks dan nilai dari latihan membaca dan berbicara.</dd>
+<dt>Pembelian</dt>
+<dd>Kalau kamu membeli akses penuh, kami menerima nama, email, nomor WhatsApp, produk, jumlah, dan nomor pesanan dari Lynk.id. Kami tidak menerima data kartu atau rekeningmu.</dd>
 <dt>Pengaturan</dt>
 <dd>Misalnya warna tampilan, suara, waktu belajar, dan target mingguan.</dd>
 </dl>
@@ -63,6 +65,7 @@ a:focus-visible{outline:3px solid #6f9c2f;outline-offset:2px}
 <li>Menyimpan progress supaya tidak hilang saat kamu ganti HP.</li>
 <li>Menampilkan statistik, badge, dan sertifikat milikmu.</li>
 <li>Membantu pengelola memantau program dan membantu peserta yang mengalami kendala.</li>
+<li>Mengingatkanmu lewat WhatsApp kalau kamu lama tidak belajar, hanya kalau kamu mengisi nomornya. Balas STOP kalau tidak mau diingatkan lagi.</li>
 </ul>
 
 <h2>Di mana datanya disimpan</h2>
@@ -70,21 +73,26 @@ a:focus-visible{outline:3px solid #6f9c2f;outline-offset:2px}
 <dt>Di perangkatmu</dt>
 <dd>Semua data tersimpan di browser, termasuk kalau kamu tidak setuju menyimpannya ke akun.</dd>
 <dt>Di akunmu</dt>
-<dd>Kalau kamu setuju, data di atas disimpan di Firebase, layanan milik Google. Pengguna lain tidak bisa membukanya. Pengelola program bisa.</dd>
+<dd>Kalau kamu setuju, data di atas disimpan di Firebase, layanan milik Google. Pengguna lain tidak bisa membukanya, kecuali yang kamu pilih untuk tampil di leaderboard. Pengelola program bisa.</dd>
 <dt>Di lembar kerja pengelola</dt>
-<dd>Kalau kamu setuju, nama, email, asal daerah, nomor WhatsApp, waktu belajar, target mingguan, dan ringkasan progress juga dicatat di Google Sheets milik pengelola. Ringkasan itu berisi hari yang selesai, score tiap latihan, hasil quiz, streak, dan nomor sertifikat. Isi tulisan, refleksi, dan fotomu tidak ikut.</dd>
+<dd>Kalau kamu setuju, nama, email, asal daerah, nomor WhatsApp, waktu belajar, target mingguan, dan ringkasan progress juga dicatat di Google Sheets milik pengelola. Ringkasan itu berisi hari yang selesai, tanggal belajar dalam 7 hari terakhir, pilihan leaderboard, score tiap latihan, hasil quiz, streak, dan nomor sertifikat. Isi tulisan, refleksi, dan fotomu tidak ikut.</dd>
+<dt>Di leaderboard</dt>
+<dd>Hanya kalau kamu memilih Join leaderboard. Peserta lain yang login bisa melihat nama singkatmu (misalnya “Dina P.”), jumlah hari belajar, dan streak. Email, nomor WhatsApp, asal daerah, foto, dan nilaimu tidak ditampilkan. Kamu bisa keluar kapan saja di halaman Progress.</dd>
+<dt>Di halaman cek sertifikat</dt>
+<dd>Setelah kamu mendapat sertifikat, siapa pun yang memegang nomor atau kode QR-nya bisa membuka halaman cek dan melihat nama, program yang selesai, dan tanggal tercatat. Email, nomor WhatsApp, asal daerah, dan nilaimu tidak ditampilkan. Kalau kamu menghapus datamu, sertifikatnya tidak bisa dicek lagi.</dd>
 </dl>
 <p>Server Google bisa berada di luar Indonesia.</p>
 
 <h2>Suara dan mikrofon</h2>
-<p>Mikrofon hanya aktif saat kamu menekan tombol rekam atau nilai. Rekaman diputar di perangkatmu dan hilang setelah halaman ditutup.</p>
-<p>Untuk memberi nilai, suara diubah menjadi teks oleh pengenal suara browser. Di beberapa browser, seperti Chrome, suara diproses di server penyedia browser. Kami hanya menyimpan teks dan nilainya.</p>
+<p>Mikrofon hanya aktif saat kamu menekan tombol rekam atau nilai. Rekaman latihan diputar di perangkatmu dan hilang setelah halaman ditutup.</p>
+<p>Pengecualiannya rekaman di bagian <strong>Your voice, then and now</strong>. Rekaman itu disimpan di perangkatmu supaya bisa kamu bandingkan nanti. Kami tidak menerimanya. Kamu bisa menghapusnya di halaman Progress, dan Delete all data juga menghapusnya.</p>
+<p>Untuk memberi nilai, suara diubah menjadi teks. Di iPhone, dan di browser yang pengenal suaranya tidak berfungsi, suara diproses di perangkatmu sendiri dan tidak dikirim. Programnya diunduh dari Hugging Face dan jsDelivr. Di browser lain, seperti Chrome di Android, suara diproses oleh pengenal suara browser di server penyedianya. Kami hanya menyimpan teks dan nilainya.</p>
 
 <h2>Layanan lain yang dipakai</h2>
 <p>Aplikasi ini memuat teks Listening dari Google Drive (juga audionya, kalau pemutar utama gagal), video dari YouTube, dan huruf dari Google Fonts. Ada juga tautan ke TikTok dan WhatsApp. Layanan itu bisa menerima data teknis seperti alamat IP, sesuai kebijakan mereka masing-masing.</p>
 
 <h2>Berapa lama disimpan</h2>
-<p>Data disimpan selama kamu memakai akunmu, sampai kamu menghapusnya atau memintanya dihapus.</p>
+<p>Data disimpan selama kamu memakai akunmu, sampai kamu menghapusnya atau memintanya dihapus. Catatan pembelian tetap disimpan setelah Delete all data, supaya kamu bisa masuk lagi. Hubungi kami kalau ingin catatan itu dihapus juga.</p>
 
 <h2>Hak kamu</h2>
 <ul>
