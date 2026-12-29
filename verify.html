@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Check a certificate - MindShift English</title>
+<meta name="description" content="Masukkan nomor sertifikat MindShift English untuk memastikan keasliannya.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,14,500&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap');
+:root{--page:#faf7f0;--surface:#fff;--text:#17241e;--muted:#53605a;--line:#8b968f;--utama:#17342b;--utama-teks:#faf7f0;--salah:#a3221a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--page:#0d1f19;--surface:#17342b;--text:#faf7f0;--muted:#c4ccc4;--line:#7d9287;--utama:#d5f568;--utama-teks:#17241e;--salah:#ffb4ab;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--text);font:400 1rem/1.6 'Plus Jakarta Sans',sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px 16px 64px}
+h1,h2{margin:0;font-family:'Space Grotesk',sans-serif;line-height:1.2;text-wrap:balance}
+h1{margin:32px 0 8px;font-size:clamp(2rem,8vw,2.75rem)}
+h2{font-size:1.5rem}
+p{margin:0}
+a{color:inherit;font-weight:700}
+.merek{display:inline-flex;gap:12px;align-items:center;min-height:48px;font:700 1.125rem/1.2 'Space Grotesk',sans-serif;text-decoration:none}
+.merek img{width:40px;height:40px}
+form{margin:24px 0 32px}
+label{display:block;margin-bottom:8px;font-weight:700}
+input{width:100%;height:56px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:600 1rem/1 'Plus Jakarta Sans',sans-serif;text-transform:uppercase}
+input::placeholder{color:var(--muted);font-weight:400;opacity:1}
+input[aria-invalid=true]{border:2px solid var(--salah)}
+button{width:100%;min-height:56px;margin-top:16px;border:0;border-radius:12px;background:var(--utama);color:var(--utama-teks);font:700 1.125rem/1.3 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+button:active{scale:.98}
+button:disabled{cursor:progress;opacity:.75}
+:is(a,input,button,h2):focus-visible{outline:3px solid #6f9c2f;outline-offset:2px}
+h2:focus{outline:none}
+.salah{margin-top:8px;color:var(--salah);font-weight:600}
+.hasil{padding:32px 24px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.hasil p{margin-top:8px}
+.sah{border:0;background:#17342b;color:#faf7f0;text-align:center}
+.sah svg{display:block;width:120px;height:120px;margin:0 auto 24px}
+.sah h2{color:#d5f568}
+.sah .nama{margin-top:24px;font:italic 500 clamp(2rem,9vw,2.75rem)/1.2 'Bodoni Moda',Georgia,serif;overflow-wrap:anywhere}
+.sah dl{margin:24px 0 0;border-top:1px solid #4a6a5e}
+.sah dl div{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;padding:12px 0;border-bottom:1px solid #4a6a5e;text-align:left}
+.sah dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.catatan{margin-top:24px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<a class="merek" href="./"><img src="ikon/ikon-192.png" alt="" width="40" height="40">MindShift English</a>
+<h1>Check a certificate</h1>
+<p>Masukkan nomor yang tertulis di sertifikat untuk memastikan keasliannya.</p>
+
+<form id="form" novalidate>
+<label for="nomor">Certificate ID</label>
+<input id="nomor" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MS-CERT-100-ABCD123-12345678" aria-describedby="salah">
+<p class="salah" id="salah" role="alert" hidden></p>
+<button id="cek">Check certificate</button>
+</form>
+
+<div id="status" role="status"></div>
+
+<section class="hasil sah" id="sah" hidden>
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="logam" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".3"/><stop offset=".55"/><stop offset=".8"/><stop offset="1"/></linearGradient></defs><g id="butir"></g><circle cx="60" cy="60" r="44" fill="url(#logam)"/><circle cx="60" cy="60" r="38" fill="#102820"/><path d="M43 61l12 12 23-25" fill="none" stroke="#d5f568" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="judulSah" tabindex="-1">This certificate is valid</h2>
+<p class="nama" id="nama"></p>
+<dl>
+<div><dt>Completed</dt><dd id="program"></dd></div>
+<div><dt>Recorded on</dt><dd id="tanggal"></dd></div>
+<div><dt>Certificate ID</dt><dd id="id"></dd></div>
+</dl>
+</section>
+<p class="catatan" id="cocokkan" hidden>Pastikan nama di atas sama dengan nama di sertifikat. Sertifikat ini menyatakan peserta menyelesaikan program latihan, bukan hasil ujian kemampuan bahasa Inggris.</p>
+
+<section class="hasil" id="tidak" hidden>
+<h2 id="judulTidak" tabindex="-1"></h2>
+<p id="pesanTidak"></p>
+<p>Perlu bantuan? Kirim email ke <a href="mailto:mindshiftenglish.club@gmail.com">mindshiftenglish.club@gmail.com</a>.</p>
+</section>
+</main>
+<script>
+// Alamat ini harus sama dengan SPREADSHEET_SYNC_URL di index.html.
+const ALAMAT = 'https://script.google.com/macros/s/AKfycbzQPibYF4_FSXNS9geM24h5tu2bbTy7k-aIHvCsG_hUvEhIfeONK5IwtPj5XvmRWmRd/exec';
+const el = (id) => document.getElementById(id);
+const LOGAM = {
+  30: ['#7a4526', '#e3b08d', '#a8653c', '#f0cdb3', '#85502f'],
+  60: ['#5f696d', '#dfe5e7', '#8e999d', '#f4f7f8', '#6d777b'],
+  100: ['#8a6420', '#ecd28d', '#b98f3e', '#f7e6b5', '#94702c']
+};
+
+function salahIsi(teks) {
+  el('salah').textContent = teks;
+  el('salah').hidden = !teks;
+  el('nomor').setAttribute('aria-invalid', String(!!teks));
+}
+
+function tidak(judul, pesan) {
+  el('judulTidak').textContent = judul;
+  el('pesanTidak').textContent = pesan;
+  el('tidak').hidden = false;
+  el('judulTidak').focus();
+}
+
+function sah(data) {
+  const hari = LOGAM[data.days] ? data.days : 100;
+  document.querySelectorAll('#logam stop').forEach((s, i) => s.setAttribute('stop-color', LOGAM[hari][i]));
+  el('butir').innerHTML = Array.from({ length: 50 }, (_, i) => {
+    const s = i / 50 * 2 * Math.PI - Math.PI / 2;
+    return `<circle cx="${(60 + 54 * Math.cos(s)).toFixed(1)}" cy="${(60 + 54 * Math.sin(s)).toFixed(1)}" r="1.7" fill="${i * 2 < hari ? LOGAM[hari][1] : 'none'}" stroke="${LOGAM[hari][2]}" stroke-width=".6"/>`;
+  }).join('');
+  el('nama').textContent = data.name || 'Name not recorded';
+  el('program').textContent = `${hari} days of the 100-Day English Challenge`;
+  el('tanggal').textContent = data.recordedOn ? new Date(data.recordedOn).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '-';
+  el('id').textContent = data.id;
+  el('sah').hidden = el('cocokkan').hidden = false;
+  el('judulSah').focus();
+}
+
+async function cek() {
+  // Spasi dan tanda hubung yang ikut tersalin dari PDF dirapikan dulu.
+  const id = el('nomor').value.toUpperCase().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '');
+  el('nomor').value = id;
+  el('sah').hidden = el('cocokkan').hidden = el('tidak').hidden = true;
+  if (!/^MS-CERT-(30|60|100)-[A-Z0-9]{4,8}-[A-Z0-9]{8}$/.test(id)) {
+    salahIsi(id ? 'Nomornya belum lengkap. Contoh yang benar: MS-CERT-100-ABCD123-12345678.' : 'Isi nomor sertifikatnya dulu.');
+    el('nomor').focus();
+    return;
+  }
+  salahIsi('');
+  el('cek').disabled = true;
+  el('cek').textContent = 'Checking…';
+  el('status').textContent = 'Sedang mengecek. Biasanya hanya beberapa detik.';
+  const batas = new AbortController(), waktu = setTimeout(() => batas.abort(), 20000);
+  try {
+    const jawaban = await fetch(`${ALAMAT}?verify=${encodeURIComponent(id)}`, { signal: batas.signal, credentials: 'omit' });
+    const data = await jawaban.json();
+    if (!data.ok || !data.status) throw new Error('Jawaban tidak dikenal');
+    if (data.status === 'valid') sah(data);
+    else if (data.status === 'revoked') tidak('This certificate is no longer valid', 'Nomor ini pernah tercatat, tetapi sudah dibatalkan oleh MindShift English.');
+    else tidak('Certificate not found', 'Nomor ini tidak ada di catatan kami. Periksa lagi huruf dan angkanya. Kalau sudah benar, minta pemiliknya membuka aplikasi MindShift sekali lagi, lalu cek ulang.');
+  } catch (error) {
+    tidak('We could not check it', 'Pengecekan gagal, jadi hasilnya belum diketahui. Periksa internetmu, lalu tekan Check certificate lagi.');
+  } finally {
+    clearTimeout(waktu);
+    el('cek').disabled = false;
+    el('cek').textContent = 'Check certificate';
+    el('status').textContent = '';
+  }
+}
+
+el('form').addEventListener('submit', (event) => { event.preventDefault(); cek(); });
+const dariTautan = new URLSearchParams(location.search).get('id');
+if (dariTautan) { el('nomor').value = dariTautan; cek(); }
+</script>
+</body>
+</html>
