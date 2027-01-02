@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Check a certificate - MindShift English</title>
-<meta name="description" content="Masukkan nomor sertifikat MindShift English untuk memastikan keasliannya.">
+<title>Check a certificate - MindShift Challenge</title>
+<meta name="description" content="Masukkan nomor sertifikat MindShift Challenge untuk memastikan keasliannya.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,14,500&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap');
 :root{--page:#faf7f0;--surface:#fff;--text:#17241e;--muted:#53605a;--line:#8b968f;--utama:#17342b;--utama-teks:#faf7f0;--salah:#a3221a;color-scheme:light}
@@ -47,7 +47,7 @@ h2:focus{outline:none}
 </head>
 <body>
 <main>
-<a class="merek" href="./"><img src="ikon/ikon-192.png" alt="" width="40" height="40">MindShift English</a>
+<a class="merek" href="./"><img src="ikon/ikon-192.png" alt="" width="40" height="40">MindShift Challenge</a>
 <h1>Check a certificate</h1>
 <p>Masukkan nomor yang tertulis di sertifikat untuk memastikan keasliannya.</p>
 
@@ -136,7 +136,7 @@ async function cek() {
     const data = await jawaban.json();
     if (!data.ok || !data.status) throw new Error('Jawaban tidak dikenal');
     if (data.status === 'valid') sah(data);
-    else if (data.status === 'revoked') tidak('This certificate is no longer valid', 'Nomor ini pernah tercatat, tetapi sudah dibatalkan oleh MindShift English.');
+    else if (data.status === 'revoked') tidak('This certificate is no longer valid', 'Nomor ini pernah tercatat, tetapi sudah dibatalkan oleh MindShift Challenge.');
     else tidak('Certificate not found', 'Nomor ini tidak ada di catatan kami. Periksa lagi huruf dan angkanya. Kalau sudah benar, minta pemiliknya membuka aplikasi MindShift sekali lagi, lalu cek ulang.');
   } catch (error) {
     tidak('We could not check it', 'Pengecekan gagal, jadi hasilnya belum diketahui. Periksa internetmu, lalu tekan Check certificate lagi.');
