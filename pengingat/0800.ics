@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MindShift Challenge//Daily reminder//ID
+BEGIN:VEVENT
+UID:harian-0800@mindshiftenglish
+DTSTAMP:20261229T000000Z
+DTSTART:20261229T080000
+DTEND:20261229T083000
+RRULE:FREQ=DAILY
+SUMMARY:MindShift Challenge
+DESCRIPTION:Buka aplikasi dan lanjutkan latihan hari ini.
+URL:https://royaldigitalid100-gif.github.io/mindshiftenglish/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MindShift Challenge
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
